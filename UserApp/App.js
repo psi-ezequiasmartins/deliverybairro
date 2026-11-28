@@ -5,11 +5,11 @@
  */
 
 import 'react-native-gesture-handler';
-import * as Sentry from '@sentry/react-native';
-Sentry.init({
-  dsn: 'https://3e46534c96935d7bcc028ed7a6ec5fe6@o4505409112309760.ingest.us.sentry.io/4505648727654400', // Substitua por sua DSN real
-  debug: __DEV__, // Logs apenas em desenvolvimento
-});
+// import * as Sentry from '@sentry/react-native';
+// Sentry.init({
+//   dsn: 'https://3e46534c96935d7bcc028ed7a6ec5fe6@o4505409112309760.ingest.us.sentry.io/4505648727654400', // Substitua por sua DSN real
+//   debug: __DEV__, // Logs apenas em desenvolvimento
+// });
 
 import { useEffect, Component } from 'react';
 import { NavigationContainer } from '@react-navigation/native';

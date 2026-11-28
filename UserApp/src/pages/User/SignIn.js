@@ -66,12 +66,12 @@ export default function SignIn() {
             <TextInput
               value={password}
               onChangeText={(input) => setPassword(input)}
-              placeholder={t('auth.password') + ' (6 dígitos numéricos)'}
+              placeholder={t('auth.password')}
               placeholderTextColor="#999"
               autoCapitalize='none'
               autoCorrect={false}
               secureTextEntry={true}
-              keyboardType='numeric'
+              keyboardType='default'
               textContentType='password'
               onSubmitEditing={() => handleLogin(email, password)}
               style={styles.input}

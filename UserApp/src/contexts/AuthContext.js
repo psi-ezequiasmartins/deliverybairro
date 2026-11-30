@@ -49,7 +49,7 @@ export function AuthProvider({ children }) {
     try {
       const { data } = await api.post('/api/user/authenticate', {
         EMAIL: email.trim(),
-        PASSWORD: password,
+        PASSWORD: password.trim(),
         timezoneOffset: new Date().getTimezoneOffset()
       });
       if (!data.token || !data.userId) throw new Error('Resposta de autenticação inválida');

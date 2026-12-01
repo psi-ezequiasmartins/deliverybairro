@@ -1,5 +1,6 @@
 /**
  * DeliveryApp\src\app\menu\delivery\index.jsx
+ * atualizado em 01-12-2026 17:23
  */
 
 import React, { useState, useEffect } from "react";

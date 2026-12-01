@@ -384,6 +384,17 @@
         "delivery_fee": "Delivery Fee ($)",
         "rating": "Rating",
         "image_url": "Image URL",
+        "image_upload": {
+          "label": "Delivery card image",
+          "help": "JPEG, PNG, or WebP, up to 5 MB. The image is cropped to 5:3, resized, and uploaded as JPG.",
+          "button": "Upload image",
+          "uploading": "Uploading...",
+          "success": "Delivery card image updated successfully!",
+          "error": "Could not update the image",
+          "invalid_format": "Invalid format. Choose JPEG, PNG, or WebP.",
+          "file_too_large": "The image must be no larger than 5 MB.",
+          "empty": "No image uploaded."
+        },
         "cep": "ZIP Code",
         "address": "Address",
         "number": "Number",

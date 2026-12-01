@@ -277,6 +277,32 @@ router.put('/delivery-app/update/imagem/produto/:id', async (req, res) => {
   }
 });
 
+router.put('/delivery-app/update/imagem/delivery/:id', async (req, res) => {
+  try {
+    const id = req.params.id;
+    const { url_imagem } = req.body;
+
+    if (typeof url_imagem !== 'string' || !url_imagem.trim()) {
+      return res.status(400).json({ error: 'URL da imagem é obrigatória' });
+    }
+    if (String(id) !== String(req.auth.id)) return res.sendStatus(403);
+
+    const [deliveries] = await db.query(
+      'SELECT DELIVERY_ID FROM deliveries WHERE DELIVERY_ID = ? LIMIT 1',
+      [id]
+    );
+    if (deliveries.length === 0) return res.status(404).json({ error: 'Delivery não encontrado' });
+
+    await db.query(
+      'UPDATE deliveries SET URL_IMAGEM = ? WHERE DELIVERY_ID = ?',
+      [url_imagem.trim(), id]
+    );
+    return res.status(200).json({ DELIVERY_ID: id, URL_IMAGEM: url_imagem.trim() });
+  } catch (error) {
+    return res.status(500).json({ error: 'Erro ao atualizar imagem do delivery', details: error.message });
+  }
+});
+
 // Listar extras por delivery
 router.get('/delivery-app/listar/extras/delivery/:id', async (req, res) => {
   try {

@@ -384,6 +384,17 @@
         "delivery_fee": "Tasa de Entrega ($)",
         "rating": "Calificación",
         "image_url": "URL de Imagen",
+        "image_upload": {
+          "label": "Imagen de la tarjeta del Delivery",
+          "help": "JPEG, PNG o WebP, hasta 5 MB. La imagen se recorta a 5:3, se reduce y se envía como JPG.",
+          "button": "Subir imagen",
+          "uploading": "Subiendo...",
+          "success": "¡Imagen de la tarjeta actualizada correctamente!",
+          "error": "No se pudo actualizar la imagen",
+          "invalid_format": "Formato no válido. Elija JPEG, PNG o WebP.",
+          "file_too_large": "La imagen debe tener un máximo de 5 MB.",
+          "empty": "No hay imágenes registradas."
+        },
         "cep": "Código Postal",
         "address": "Dirección",
         "number": "Número",

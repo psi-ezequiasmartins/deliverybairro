@@ -9,6 +9,74 @@ import Menu from "../../../components/menu";
 import api from "../../../config/apiAxios";
 import './index.css';
 
+function compressDeliveryImage(file) {
+  return new Promise((resolve, reject) => {
+    const sourceUrl = URL.createObjectURL(file);
+    const image = new Image();
+
+    image.onload = () => {
+      URL.revokeObjectURL(sourceUrl);
+      const sourceAspect = image.naturalWidth / image.naturalHeight;
+      const targetAspect = 5 / 3;
+      let sourceWidth = image.naturalWidth;
+      let sourceHeight = image.naturalHeight;
+      let sourceX = 0;
+      let sourceY = 0;
+
+      if (sourceAspect > targetAspect) {
+        sourceWidth = image.naturalHeight * targetAspect;
+        sourceX = (image.naturalWidth - sourceWidth) / 2;
+      } else {
+        sourceHeight = image.naturalWidth / targetAspect;
+        sourceY = (image.naturalHeight - sourceHeight) / 2;
+      }
+
+      const scale = Math.min(1200 / sourceWidth, 720 / sourceHeight);
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(sourceWidth * scale));
+      canvas.height = Math.max(1, Math.round(sourceHeight * scale));
+
+      const context = canvas.getContext('2d');
+      if (!context) {
+        reject(new Error('Não foi possível processar a imagem.'));
+        return;
+      }
+
+      context.fillStyle = '#fff';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(
+        image,
+        sourceX,
+        sourceY,
+        sourceWidth,
+        sourceHeight,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      );
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          reject(new Error('Não foi possível converter a imagem para JPG.'));
+          return;
+        }
+
+        const fileName = file.name.replace(/\.[^.]+$/, '') || 'delivery-card';
+        resolve(new File([blob], `${fileName}.jpg`, {
+          type: 'image/jpeg',
+          lastModified: Date.now()
+        }));
+      }, 'image/jpeg', 0.8);
+    };
+
+    image.onerror = () => {
+      URL.revokeObjectURL(sourceUrl);
+      reject(new Error('Não foi possível abrir a imagem selecionada.'));
+    };
+    image.src = sourceUrl;
+  });
+}
+
 export default function Delivery() {
   const { t } = useTranslation();
   const vID = localStorage.getItem("vID");
@@ -23,7 +91,9 @@ export default function Delivery() {
   const [max_delivery_time, setMax_delivery_time] = useState("45");
   const [taxa_entrega, setTaxa_entrega] = useState("5.0");
   const [rating, setRating] = useState("4.9");
-  const [url_imagem, setUrl_imagem] = useState("https://placeholder.co/640x400");
+  const [url_imagem, setUrl_imagem] = useState("");
+  const [imageFile, setImageFile] = useState(null);
+  const [imagePreview, setImagePreview] = useState("");
   const [CEP, setCEP] = useState("");
   const [endereco, setEndereco] = useState("");
   const [numero, setNumero] = useState("");
@@ -37,6 +107,18 @@ export default function Delivery() {
   const [message, setMessage] = useState({ text: '', type: 0 });
   const [saveLoading, setSaveLoading] = useState(false);
   const [cepLoading, setCepLoading] = useState(false);
+  const [imageLoading, setImageLoading] = useState(false);
+
+  useEffect(() => {
+    if (!imageFile) {
+      setImagePreview("");
+      return undefined;
+    }
+
+    const previewUrl = URL.createObjectURL(imageFile);
+    setImagePreview(previewUrl);
+    return () => URL.revokeObjectURL(previewUrl);
+  }, [imageFile]);
 
   async function loadDeliveryInfo() {
     if (vID) {
@@ -54,7 +136,7 @@ export default function Delivery() {
         setMax_delivery_time(data.MAX_DELIVERY_TIME || "45");
         setRating(data.RATING || "4.9");
         setTaxa_entrega(data.TAXA_ENTREGA || "5.0");
-        setUrl_imagem(data.URL_IMAGEM || "https://placeholder.co/640x400");
+        setUrl_imagem(data.URL_IMAGEM || "");
         setEndereco(data.ENDERECO || "");
         setNumero(data.NUMERO || "");
         setComplemento(data.COMPLEMENTO || "");
@@ -95,6 +177,54 @@ export default function Delivery() {
 
   function handleInputPhone(e) {
     setTelefone(phoneMask(e.target.value));
+  }
+
+  function handleImageSelection(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+      setImageFile(null);
+      setMessage({ text: t('app.delivery.form.image_upload.invalid_format'), type: 1 });
+      event.target.value = '';
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setImageFile(null);
+      setMessage({ text: t('app.delivery.form.image_upload.file_too_large'), type: 1 });
+      event.target.value = '';
+      return;
+    }
+
+    setImageFile(file);
+    setMessage({ text: '', type: 0 });
+  }
+
+  async function uploadDeliveryImage() {
+    if (!imageFile) return;
+
+    setImageLoading(true);
+    setMessage({ text: '', type: 0 });
+    try {
+      const optimizedImage = await compressDeliveryImage(imageFile);
+      const formData = new FormData();
+      formData.append('image', optimizedImage, optimizedImage.name);
+      const { data } = await api.post('/delivery-app/upload/image', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+      });
+
+      await api.put(`/delivery-app/update/imagem/delivery/${vID}`, {
+        url_imagem: data.url_imagem
+      });
+      setUrl_imagem(data.url_imagem);
+      setImageFile(null);
+      setMessage({ text: t('app.delivery.form.image_upload.success'), type: 0 });
+    } catch (error) {
+      const details = error.response?.data?.details || error.response?.data?.error || error.message;
+      setMessage({ text: `${t('app.delivery.form.image_upload.error')}: ${details}`, type: 1 });
+    } finally {
+      setImageLoading(false);
+    }
   }
 
   const handleSearchCEP = async () => {
@@ -181,6 +311,16 @@ export default function Delivery() {
     }
   }
 
+  function formatCoordinate(value) {
+    if (value === null || value === undefined || value === '') return 'Não disponível';
+    const coordinate = Number(value);
+    return Number.isFinite(coordinate) ? coordinate.toFixed(7) : 'Não disponível';
+  }
+
+  const hasCoordinates = [latitude, longitude].every(value =>
+    value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value))
+  );
+
   return (
     <div className="container-fluid">
       <div className="row flex-nowrap">
@@ -196,65 +336,50 @@ export default function Delivery() {
                   <label htmlFor="delivery_nome" className="form-label">{t('app.delivery.form.delivery_name')}</label>
                   <input type="text" id="delivery_nome" name="DELIVERY_NOME" value={delivery_nome} className="form-control text-primary" onChange={e => setDelivery_nome(e.target.value)} />
                 </div>
-                <div className="mb-2">
-                  <label htmlFor="plano" className="form-label">{t('app.delivery.form.plan')}*</label>
-                  <select id="plano" name="PLANO" value={plano} className="form-select text-primary" onChange={e => setPlano(e.target.value)}  >
-                    <option value="FREE">{t('app.delivery.form.plans.basic')}</option>
-                    <option value="PRO">{t('app.delivery.form.plans.pro')}</option>
-                    <option value="PREMIUM">{t('app.delivery.form.plans.premium')}</option>
-                  </select>
-                </div>
-                <div className="row text-center">
-                  <div className="titulo">
-                    <h1>{t('app.delivery.plans_section.title')}</h1>
-                    <p>{t('app.delivery.plans_section.subtitle')}</p>
+                <div className="row mb-3 align-items-center">
+                  <div className="col-md-6">
+                    <label htmlFor="delivery-image" className="form-label">
+                      {t('app.delivery.form.image_upload.label')}
+                    </label>
+                    <input
+                      type="file"
+                      id="delivery-image"
+                      className="form-control"
+                      accept="image/jpeg,image/png,image/webp"
+                      onChange={handleImageSelection}
+                      disabled={imageLoading}
+                    />
+                    <small className="text-muted">
+                      {t('app.delivery.form.image_upload.help')}
+                    </small>
+                    <button
+                      type="button"
+                      className="btn btn-outline-primary mt-2"
+                      onClick={uploadDeliveryImage}
+                      disabled={!imageFile || imageLoading}
+                    >
+                      {imageLoading ? (
+                        <>
+                          <span className="spinner-border spinner-border-sm me-2" role="status"></span>
+                          {t('app.delivery.form.image_upload.uploading')}
+                        </>
+                      ) : t('app.delivery.form.image_upload.button')}
+                    </button>
                   </div>
-                </div>
-                <div className="container">
-                  <div className="row text-center">
-                    <div className="col-lg-4">
-                      <div className="card">
-                        <div className="card-header">
-                          <h1>{t('app.delivery.plans_section.free.title')}</h1>
-                        </div>
-                        <div className="card-body">
-                          <h2>{t('app.delivery.plans_section.free.price')}</h2>
-                          <h5>{t('app.delivery.plans_section.free.fee')}</h5>
-                          <p>{t('app.delivery.plans_section.free.products')}</p>
-                          <p>{t('app.delivery.plans_section.free.description')}</p>
-                        </div>
+                  <div className="col-md-6 mt-3 mt-md-0">
+                    {(imagePreview || url_imagem) ? (
+                      <img
+                        src={imagePreview || url_imagem}
+                        alt={delivery_nome || t('app.delivery.form.image_upload.label')}
+                        className="img-thumbnail"
+                        style={{ width: '100%', maxWidth: '360px', height: '180px', objectFit: 'contain' }}
+                      />
+                    ) : (
+                      <div className="border rounded text-muted d-flex align-items-center justify-content-center"
+                        style={{ width: '100%', maxWidth: '360px', height: '180px' }}>
+                        {t('app.delivery.form.image_upload.empty')}
                       </div>
-                    </div>
-                    <div className="col-lg-4">
-                      <div className="card">
-                        <div className="card-header">
-                          <h1>{t('app.delivery.plans_section.pro.title')}</h1>
-                        </div>
-                        <div className="card-body">
-                          <h2>{t('app.delivery.plans_section.pro.price')}</h2>
-                          <h5>{t('app.delivery.plans_section.pro.fee')}</h5>
-                          <p>{t('app.delivery.plans_section.pro.products')}</p>
-                          <p>{t('app.delivery.plans_section.pro.description')}</p>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="col-lg-4">
-                      <div className="card">
-                        <div className="card-header">
-                          <h1>{t('app.delivery.plans_section.premium.title')}</h1>
-                        </div>
-                        <div className="card-body">
-                          <h2>{t('app.delivery.plans_section.premium.price')}</h2>
-                          <h5>{t('app.delivery.plans_section.premium.fee')}</h5>
-                          <p>{t('app.delivery.plans_section.premium.products')}</p>
-                          <p>{t('app.delivery.plans_section.premium.description')}</p>
-                        </div>
-                      </div>
-                    </div>
-                    <p></p>
-                    <strong>(*) Cardápio Online personalizado c/ a Logo do Delivery</strong><br />
-                    <strong>(**) Campanha de Publicidade no Google Ads</strong>
-                    <p>Promova o seu Delivery em sua região através da nossa campanha no Google Ads,<br />para saber mais a respeito, entre em contato por favor.</p>
+                    )}
                   </div>
                 </div>
                 <div className="mb-2">
@@ -374,7 +499,7 @@ export default function Delivery() {
                     <input
                       type="text"
                       className="form-control text-muted bg-light"
-                      value={latitude !== null ? latitude.toFixed(7) : 'Não disponível'}
+                      value={formatCoordinate(latitude)}
                       disabled
                       readOnly
                       style={{ cursor: 'not-allowed' }}
@@ -388,12 +513,12 @@ export default function Delivery() {
                     <input
                       type="text"
                       className="form-control text-muted bg-light"
-                      value={longitude !== null ? longitude.toFixed(7) : 'Não disponível'}
+                      value={formatCoordinate(longitude)}
                       disabled
                       readOnly
                       style={{ cursor: 'not-allowed' }}
                     />
-                    {(latitude === null || longitude === null) && (
+                    {!hasCoordinates && (
                       <small className="text-warning">
                         <i className="fas fa-exclamation-triangle me-1"></i>
                         Atualize o endereço para gerar coordenadas

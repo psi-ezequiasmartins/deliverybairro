@@ -730,7 +730,7 @@ CREATE TABLE `usuarios` (
 --
 
 INSERT INTO `usuarios` (`USER_ID`, `NOME`, `SOBRENOME`, `TELEFONE`, `EMAIL`, `PASSWORD`, `URL_IMAGEM`, `CHV`) VALUES
-(100001, 'Ezequias', 'Martins', '(31) 98410-7540', 'ezequiasmartins@gmail.com', '*1A030512019B7B4B97167D5515EBB6C7105EB12F', '', '0'),
+(100001, 'Ezequias', 'Martins', '(31) 98410-7540', 'ezequiasmartins@gmail.com', '*1A030512019B7B4B97167D5515EBB6C7105EB12F', '', '1'),
 (100002, 'Zé', 'das Couves', '(31) 98410-0000', 'zedascouves@email.com', '*1A030512019B7B4B97167D5515EBB6C7105EB12F', '', '1');
 
 --

@@ -27,7 +27,6 @@
       "expo-image-picker",
       "expo-localization",
       "expo-font",
-      "@sentry/react-native",
       "expo-status-bar"
     ],
     "platforms": [

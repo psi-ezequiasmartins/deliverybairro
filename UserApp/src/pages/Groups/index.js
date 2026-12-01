@@ -3,7 +3,7 @@
  */
 
 import { StyleSheet, View, Image, Text, TouchableOpacity } from 'react-native';
-import SafeAreaViewAndroid from 'react-native-safe-area-view';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 
 import Header from '../../components/Header';
@@ -31,7 +31,7 @@ export default function Home() {
   }
 
   return (
-    <SafeAreaViewAndroid style={{ flex: 1 }}>
+    <SafeAreaView style={{ flex: 1 }}>
       <View style={styles.container}>
         <Header />
         <View style={styles.linha}>
@@ -118,7 +118,7 @@ export default function Home() {
           </View>
         </View>
       </View>
-    </SafeAreaViewAndroid>
+    </SafeAreaView>
   );
 }
 

@@ -3,7 +3,7 @@
  */
 
 import { useState, useEffect } from 'react';
-import SafeAreaViewAndroid from 'react-native-safe-area-view';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { View, Text, Image, FlatList, TouchableOpacity, ActivityIndicator, StyleSheet, Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { Fontisto, MaterialIcons } from '@expo/vector-icons';
@@ -149,7 +149,7 @@ export default function Deliveries({ route }) {
 
   if (!hasDeliveriesInArea && hasUserLocation) {
     return (
-      <SafeAreaViewAndroid style={{ flex: 1 }}>
+      <SafeAreaView style={{ flex: 1 }}>
         <View style={styles.container}>
           <Header />
           <NoDeliveriesInArea
@@ -157,12 +157,12 @@ export default function Deliveries({ route }) {
             categoryName={route.params.categoria}
           />
         </View>
-      </SafeAreaViewAndroid>
+      </SafeAreaView>
     );
   }
 
   return (
-    <SafeAreaViewAndroid style={{ flex: 1 }}>
+    <SafeAreaView style={{ flex: 1 }}>
       <View style={styles.container}>
         <Header />
         <View style={styles.headerContainer}>
@@ -215,7 +215,7 @@ export default function Deliveries({ route }) {
           )}
         />
       </View>
-    </SafeAreaViewAndroid>
+    </SafeAreaView>
   );
 }
 

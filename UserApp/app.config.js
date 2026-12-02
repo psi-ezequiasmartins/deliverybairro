@@ -1,12 +1,11 @@
 module.exports = ({ config }) => {
   const sentryOrganization = process.env.SENTRY_ORG;
   const sentryProject = process.env.SENTRY_PROJECT;
-  const sentryAuthToken = process.env.SENTRY_AUTH_TOKEN;
   const sentryDsn = process.env.EXPO_PUBLIC_SENTRY_DSN;
   const sentryEnvironment = process.env.SENTRY_ENVIRONMENT
     || process.env.EXPO_PUBLIC_SENTRY_ENVIRONMENT
     || 'preview';
-  const sentryPlugins = sentryOrganization && sentryProject && sentryAuthToken && sentryDsn
+  const sentryPlugins = sentryOrganization && sentryProject && sentryDsn
     ? [[
       '@sentry/react-native/expo',
       {

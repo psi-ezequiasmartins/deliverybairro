@@ -13,11 +13,9 @@ import { AuthProvider } from './src/contexts/AuthContext';
 import { CartProvider } from './src/contexts/CartContext';
 import { OrderProvider } from './src/contexts/OrderContext';
 import { TranslateProvider } from './src/contexts/TranslateContext';
-import { LogBox, View, Text } from 'react-native';
+import { View, Text } from 'react-native';
 import Logger from './src/utils/logger';
 import Sentry from './src/utils/sentry';
-
-LogBox.ignoreAllLogs(true); // Ignora todos os logs de aviso
 
 import './src/i18n'; // Importa a configuração do i18n
 import api from './src/config/apiAxios'; // Importa a configuração do Axios

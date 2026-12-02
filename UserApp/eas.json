@@ -20,7 +20,9 @@
       },
       "env": {
         "BASE_URL": "https://srv.deliverybairro.com",
-        "GOOGLE_MAPS_API_KEY": "AIzaSyC6YSUb6L47sKu1ykiKFSsfdTfJNmhlgx4"
+        "GOOGLE_MAPS_API_KEY": "AIzaSyC6YSUb6L47sKu1ykiKFSsfdTfJNmhlgx4",
+        "EXPO_PUBLIC_SENTRY_ENVIRONMENT": "preview",
+        "SENTRY_ENVIRONMENT": "preview"
       }
     },
     "production": {
@@ -32,7 +34,9 @@
       },
       "env": {
         "BASE_URL": "https://srv.deliverybairro.com",
-        "GOOGLE_MAPS_API_KEY": "AIzaSyC6YSUb6L47sKu1ykiKFSsfdTfJNmhlgx4"
+        "GOOGLE_MAPS_API_KEY": "AIzaSyC6YSUb6L47sKu1ykiKFSsfdTfJNmhlgx4",
+        "EXPO_PUBLIC_SENTRY_ENVIRONMENT": "production",
+        "SENTRY_ENVIRONMENT": "production"
       }
     },
     "debug": {
@@ -45,7 +49,9 @@
       "env": {
         "BASE_URL": "https://srv.deliverybairro.com",
         "GOOGLE_MAPS_API_KEY": "AIzaSyC6YSUb6L47sKu1ykiKFSsfdTfJNmhlgx4",
-        "NODE_ENV": "development"
+        "NODE_ENV": "development",
+        "EXPO_PUBLIC_SENTRY_ENVIRONMENT": "development",
+        "SENTRY_ENVIRONMENT": "development"
       }
     }
   }

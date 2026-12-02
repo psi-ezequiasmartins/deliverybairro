@@ -18,11 +18,10 @@ Aplicação Mobile (Android/iOs) escrita em React Native + Expo SDK 52 parte int
 Antes do build, crie um projeto React Native no Sentry e configure estas variáveis no ambiente EAS `preview`:
 
 - `EXPO_PUBLIC_SENTRY_DSN`: DSN do projeto Sentry.
-- `EXPO_PUBLIC_SENTRY_ENVIRONMENT`: use `preview` para identificar esta build.
 - `SENTRY_ORG` e `SENTRY_PROJECT`: slugs da organização e do projeto no Sentry.
 - `SENTRY_AUTH_TOKEN`: token de organização com permissão para enviar source maps; marque-o como sensível.
 
-O DSN é incluído no app; o token de autenticação é usado somente durante o build para enviar os source maps e não deve ser commitado. Sem as três variáveis `SENTRY_ORG`, `SENTRY_PROJECT` e `SENTRY_AUTH_TOKEN`, o build continua sem o plugin de upload de source maps. A captura de erros fica desativada quando `EXPO_PUBLIC_SENTRY_DSN` não está definido.
+O DSN é incluído no app; o token de autenticação é usado somente durante o build para enviar source maps e não deve ser commitado. Os perfis EAS definem `SENTRY_ENVIRONMENT` e `EXPO_PUBLIC_SENTRY_ENVIRONMENT` (`preview`, `production` ou `development`) para manter o ambiente consistente entre erros nativos e JavaScript. Com as quatro variáveis Sentry configuradas, o plugin também inicializa o SDK nativamente antes do JavaScript, ajudando a capturar falhas que abortam durante a inicialização do APK.
 
 Configure as variáveis em **Expo Dashboard → Project → Environment variables**, selecionando `preview`, e gere o APK:
 
@@ -30,7 +29,7 @@ Configure as variáveis em **Expo Dashboard → Project → Environment variable
 eas build -p android --profile preview
 ```
 
-O Sentry captura erros JavaScript e nativos; o `ErrorBoundary` do app também reporta exceções capturadas. Os source maps enviados pelo plugin permitem ler stack traces desminificados.
+O Sentry captura erros JavaScript e nativos; o `ErrorBoundary` do app também reporta exceções capturadas. A inicialização nativa amplia a captura para falhas ocorridas antes do JavaScript carregar. Os source maps enviados pelo plugin permitem ler stack traces desminificados.
 
 ## Execução
 > npx expo start

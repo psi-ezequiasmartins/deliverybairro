@@ -9,6 +9,10 @@ const QRCode = require('qrcode');
 
 const router = express.Router();
 
+function getPixTxid(orderId) {
+  return `PSI${orderId.toString().padStart(8, '0')}`;
+}
+
 // Função para calcular CRC16
 function calculateCRC16(payload) {
   const polynomial = 0x1021;
@@ -147,7 +151,7 @@ router.post('/pix/generate', async (request, response) => {
       });
     }
 
-    const txid = `PSI${orderId.toString().padStart(8, '0')}`;
+    const txid = getPixTxid(orderId);
     console.log('[PIX] TXID gerado:', txid);
 
     // Verifica se o txid já existe no banco de dados
@@ -246,16 +250,17 @@ router.post('/pix/webhook', async (request, response) => {
 router.get('/pix/status/:orderId', async (request, response) => {
   try {
     const { orderId } = request.params;
-    const txid = `ORDER${orderId}`;
-    const [transaction] = await db.execute(
+    const txid = getPixTxid(orderId);
+    const [transactions] = await db.execute(
       'SELECT * FROM pix_transactions WHERE txid = ?', [txid]
     );
-    if (!transaction) {
+    if (transactions.length === 0) {
       return response.status(404).json({
         success: false,
         error: 'Transação não encontrada'
       });
     }
+    const transaction = transactions[0];
     return response.json({
       success: true,
       status: transaction.status,

@@ -352,10 +352,11 @@ export default function Delivery() {
                     />
                     <small className="text-muted">
                       {t('app.delivery.form.image_upload.help')}
-                    </small>
+                    </small><br />
+                    
                     <button
                       type="button"
-                      className="btn btn-outline-primary mt-2"
+                      className="btn btn-primary mt-2"
                       onClick={uploadDeliveryImage}
                       disabled={!imageFile || imageLoading}
                     >
@@ -367,17 +368,18 @@ export default function Delivery() {
                       ) : t('app.delivery.form.image_upload.button')}
                     </button>
                   </div>
+
                   <div className="col-md-6 mt-3 mt-md-0">
                     {(imagePreview || url_imagem) ? (
                       <img
                         src={imagePreview || url_imagem}
                         alt={delivery_nome || t('app.delivery.form.image_upload.label')}
                         className="img-thumbnail"
-                        style={{ width: '100%', maxWidth: '360px', height: '180px', objectFit: 'contain' }}
+                        style={{ width: '100%', maxWidth: '360px', objectFit: 'contain' }}
                       />
                     ) : (
                       <div className="border rounded text-muted d-flex align-items-center justify-content-center"
-                        style={{ width: '100%', maxWidth: '360px', height: '180px' }}>
+                        style={{ width: '100%', maxWidth: '360px' }}>
                         {t('app.delivery.form.image_upload.empty')}
                       </div>
                     )}

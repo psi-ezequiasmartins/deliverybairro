@@ -34,16 +34,15 @@ export default function OrderCashPayment({ orderId }) {
     try {
       setLoading(true);
 
-      // Atualiza o status do pedido para aguardando pagamento
       const response = await api.put(`/user-app/update/status/pedido`, {
         orderId: orderId,
-        status: 'AGUARDANDO_PAGAMENTO'
+        status: 'PGTO_PENDENTE'
       });
 
       if (response.status === 200) {
         Alert.alert(
-          'Pagamento Confirmado!',
-          `Pedido #${orderId} confirmado para pagamento em dinheiro.\n\nValor: R$ ${parseFloat(pedido?.VR_TOTAL || 0).toFixed(2)}\n\nO entregador cobrará na entrega.`,
+          'Pagamento na entrega selecionado',
+          `Pedido #${orderId} confirmado para pagamento em dinheiro.\n\nValor: R$ ${parseFloat(pedido?.VR_TOTAL || 0).toFixed(2)}\n\nO entregador confirmará o recebimento na entrega.`,
           [{ text: 'OK', style: 'default' }]
         );
       } else {
@@ -141,7 +140,7 @@ export default function OrderCashPayment({ orderId }) {
         disabled={loading}
       >
         <Text style={styles.confirmButtonText}>
-          {loading ? 'Confirmando...' : 'CONFIRMAR PAGAMENTO EM DINHEIRO'}
+          {loading ? 'Confirmando...' : 'CONFIRMAR PAGAMENTO NA ENTREGA'}
         </Text>
       </TouchableOpacity>
     </View>

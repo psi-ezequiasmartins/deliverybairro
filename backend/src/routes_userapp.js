@@ -357,12 +357,43 @@ router.put('/user-app/update/status/pedido', async (req, res) => {
         details: 'orderId e status são obrigatórios'
       });
     }
+
+    if (status !== 'PGTO_PENDENTE') {
+      return res.status(400).json({
+        error: 'Status inválido',
+        details: 'O UserApp só pode definir o pagamento como pendente'
+      });
+    }
+
+    const [pedidoResult] = await db.query(
+      'SELECT USER_ID FROM pedidos WHERE PEDIDO_ID = ?',
+      [orderId]
+    );
+    if (pedidoResult.length === 0) {
+      return res.status(404).json({ error: 'Pedido não encontrado' });
+    }
+
     await db.query(
       'update pedidos set STATUS = ? where PEDIDO_ID = ?',
       [status, orderId]
     );
+
+    let realtimeSent = false;
+    try {
+      const { getIO } = require('./io');
+      const io = getIO();
+      if (io) {
+        io.to(`user_${pedidoResult[0].USER_ID}`).emit('orderStatusUpdated', { orderId, status });
+        io.to(`order_${orderId}`).emit('orderStatusUpdated', { orderId, status });
+        realtimeSent = true;
+      }
+    } catch (emitError) {
+      console.error('Falha ao emitir evento Socket.IO:', emitError.message);
+    }
+
     return res.status(200).json({
       message: 'Status do pedido atualizado com sucesso',
+      realtimeSent,
       orderId,
       status
     });

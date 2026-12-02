@@ -387,7 +387,7 @@
         "image_upload": {
           "label": "Imagen de la tarjeta del Delivery",
           "help": "JPEG, PNG o WebP, hasta 5 MB. La imagen se recorta a 5:3, se reduce y se envía como JPG.",
-          "button": "Subir imagen",
+          "button": "SUBIR IMAGEN",
           "uploading": "Subiendo...",
           "success": "¡Imagen de la tarjeta actualizada correctamente!",
           "error": "No se pudo actualizar la imagen",

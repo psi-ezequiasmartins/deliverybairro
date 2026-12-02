@@ -387,7 +387,7 @@
         "image_upload": {
           "label": "Delivery card image",
           "help": "JPEG, PNG, or WebP, up to 5 MB. The image is cropped to 5:3, resized, and uploaded as JPG.",
-          "button": "Upload image",
+          "button": "UPLOAD IMAGE",
           "uploading": "Uploading...",
           "success": "Delivery card image updated successfully!",
           "error": "Could not update the image",

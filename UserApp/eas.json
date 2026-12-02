@@ -4,6 +4,7 @@
   },
   "build": {
     "development": {
+      "environment": "development",
       "developmentClient": true,
       "distribution": "internal",
       "android": {
@@ -11,6 +12,7 @@
       }
     },
     "preview": {
+      "environment": "preview",
       "developmentClient": false,
       "distribution": "internal",
       "android": {
@@ -22,6 +24,7 @@
       }
     },
     "production": {
+      "environment": "production",
       "developmentClient": false,
       "distribution": "internal",
       "android": {
@@ -33,6 +36,7 @@
       }
     },
     "debug": {
+      "environment": "development",
       "developmentClient": false,
       "distribution": "internal",
       "android": {

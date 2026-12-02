@@ -15,6 +15,7 @@ import { OrderProvider } from './src/contexts/OrderContext';
 import { TranslateProvider } from './src/contexts/TranslateContext';
 import { LogBox, View, Text } from 'react-native';
 import Logger from './src/utils/logger';
+import Sentry from './src/utils/sentry';
 
 LogBox.ignoreAllLogs(true); // Ignora todos os logs de aviso
 
@@ -32,6 +33,9 @@ class ErrorBoundary extends Component {
 
   componentDidCatch(error, errorInfo) {
     console.error('🔴 [ErrorBoundary] Erro capturado:', error, errorInfo);
+    Sentry.captureException(error, {
+      extra: { componentStack: errorInfo.componentStack },
+    });
     Logger.error('ErrorBoundary', 'Erro crítico no app', { error: error.message, stack: error.stack });
   }
 

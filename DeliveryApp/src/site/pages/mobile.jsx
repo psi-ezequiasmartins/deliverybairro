@@ -35,7 +35,7 @@ function Mobile() {
                 {t('mobile.download_button')}
                 <i className="fa fa-android" aria-hidden="true"></i>
                 <br />
-                Build · 01-12-2026 19:45
+                Build · 03-12-2026 23:48
               </a>
               <p className="text-white">{t('mobile.ios_note')}</p>
             </div>

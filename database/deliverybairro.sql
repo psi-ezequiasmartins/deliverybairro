@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Tempo de geração: 29/11/2026 às 00:23
+-- Tempo de geração: 05/12/2026 às 06:25
 -- Versão do servidor: 10.11.10-MariaDB-log
 -- Versão do PHP: 8.2.31
 
@@ -43,7 +43,7 @@ CREATE TABLE `admin_users` (
 --
 
 INSERT INTO `admin_users` (`ADMIN_ID`, `USER_EMAIL`, `USER_PASSWORD`, `NOME`, `ROLE`, `CREATED_AT`, `LAST_LOGIN`, `ACTIVE`) VALUES
-(1, 'admin@deliverybairro.com', '9af30b377a951b997ced093953603fa61c5d8955', 'Administrador', 'SUPER_ADMIN', '2025-12-03 13:56:41', '2026-08-08 21:04:51', 1);
+(1, 'admin@deliverybairro.com', '9af30b377a951b997ced093953603fa61c5d8955', 'Administrador', 'SUPER_ADMIN', '2025-12-03 13:56:41', '2026-12-01 22:30:51', 1);
 
 -- --------------------------------------------------------
 
@@ -159,11 +159,10 @@ CREATE TABLE `deliveries` (
 --
 
 INSERT INTO `deliveries` (`DELIVERY_ID`, `DELIVERY_NOME`, `PLANO`, `CATEGORIA_ID`, `RESPONSAVEL`, `EMAIL`, `TELEFONE`, `HORARIO`, `MIN_DELIVERY_TIME`, `MAX_DELIVERY_TIME`, `TAXA_ENTREGA`, `RATING`, `URL_IMAGEM`, `CEP`, `ENDERECO`, `NUMERO`, `COMPLEMENTO`, `BAIRRO`, `CIDADE`, `UF`, `LATITUDE`, `LONGITUDE`, `CHV`, `VALIDATION_CODE`) VALUES
-(1001, 'Cantin d\'Minas Delivery', 'PRO', 105, 'José Antônio de Oliveira e Cida', 'joseantoniodeoliveira71@gmail.com', '+55 31 98775-9781', 'Aberto das 9h até às 19h de Segunda a Sábado', 15, 30, 4.5, 4.9, 'https://firebasestorage.googleapis.com/v0/b/psi-crm-ca846.appspot.com/o/deliverys%2Fcantindminasdelivery.jpg?alt=media&token=a6259473-4eb1-4f0e-98ce-251b151bab9f', '31530-390', 'Rua Antônio Junqueira Júnior', '77', '', 'Santa Mônica', 'Belo Horizonte', 'MG', -19.826684, -43.983459, '1', NULL),
-(1002, 'Sanduba do Zé', 'PREMIUM', 102, 'Zé das Couves', 'zedascouves@email.com', '+55 31 98410-7540', 'Aberto todos os dias a partir das 19h exceto às segundas feiras (fechado)', 15, 45, 4, 3.5, 'https://firebasestorage.googleapis.com/v0/b/psi-crm-ca846.appspot.com/o/deliverys%2Fsandubadoze.jpg?alt=media&token=3bac7899-904e-4acd-aac8-75506a1d6819', '31525-365', 'Rua Érico Veríssimo', '2267', 'Loja B', 'Santa Mônica', 'Belo Horizonte', 'MG', -19.822279, -43.978664, '1', NULL),
-(1003, 'Hotdog da Maria', 'PRO', 103, 'Maria das Graças ', 'mariadg@email.com', '+55 31 9999-9999', 'Aberto a partir das 19h', 15, 30, 3.5, 4.7, 'https://firebasestorage.googleapis.com/v0/b/psi-crm-ca846.appspot.com/o/deliverys%2Fhotdogdamaria.jpg?alt=media&token=93d46c8d-abe3-4008-aa2d-c9a81a6c23fb', '', 'Rua dos Bororós', '629 ', '', 'Santa Mônica', 'Belo Horizonte', 'MG', -19.825318, -43.983096, '1', NULL),
-(1006, 'Distribuidora Guarani', 'FREE', 104, 'José Carlos dos Santos', 'josecarlossantos0659@gmail.com', '(31) 98651-1043', NULL, NULL, NULL, NULL, NULL, NULL, '31812-260', 'Rua Jornalista Laércio Campos', '417', 'loja', 'Minaslândia (P Maio)', 'Belo Horizonte', 'MG', NULL, NULL, '1', NULL),
-(1021, 'KWsCEGpirvidZvGtjcYxN', 'FREE', 101, 'ESZijccezFoVNXkrBwaGqUzd', 'ip.e.juked.2.9@gmail.com', '(98) 2274-3926', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '0', '187998');
+(1001, 'Cantin d\'Minas Delivery', 'PRO', 105, 'José Antônio de Oliveira e Cida', 'joseantoniodeoliveira71@gmail.com', '+55 31 98775-9781', 'Aberto das 9h até às 19h de Segunda a Sábado', 15, 30, 4.5, 4.9, 'https://srv.deliverybairro.com/uploads/51ed90cd-aeb0-4790-b915-5ca9d1afbc39.jpg', '31530-390', 'Rua Antônio Junqueira Júnior', '77', '', 'Santa Mônica', 'Belo Horizonte', 'MG', -19.826684, -43.983459, '1', NULL),
+(1002, 'Sanduba do Zé', 'PREMIUM', 102, 'Zé das Couves', 'zedascouves@email.com', '+55 31 98410-7540', 'Aberto todos os dias a partir das 19h exceto às segundas feiras (fechado)', 15, 45, 4, 3.5, 'https://srv.deliverybairro.com/uploads/8d038346-73ff-4704-bc75-bc480ef3a60d.jpg', '31525-365', 'Rua Érico Veríssimo', '2267', 'Loja B', 'Santa Mônica', 'Belo Horizonte', 'MG', -19.822279, -43.978664, '1', NULL),
+(1003, 'Hotdog da Maria', 'PRO', 103, 'Maria das Graças ', 'mariadg@email.com', '+55 31 9999-9999', 'Aberto a partir das 19h', 15, 30, 3.5, 4.7, 'https://srv.deliverybairro.com/uploads/c676587a-d722-4ec4-ad2a-3f156a123096.jpg', '', 'Rua dos Bororós', '629 ', '', 'Santa Mônica', 'Belo Horizonte', 'MG', -19.825318, -43.983096, '1', NULL),
+(1006, 'Distribuidora Guarani', 'FREE', 104, 'José Carlos dos Santos', 'josecarlossantos0659@gmail.com', '(31) 98651-1043', '', 15, 45, 5, 4.9, 'https://srv.deliverybairro.com/uploads/06720d97-6b62-4fbb-89b8-d9dae648969c.jpg', '31812-260', 'Rua Jornalista Laércio Campos', '417', 'loja', 'Minaslândia (P Maio)', 'Belo Horizonte', 'MG', NULL, NULL, '1', NULL);
 
 -- --------------------------------------------------------
 
@@ -186,16 +185,16 @@ INSERT INTO `extras` (`EXTRA_ID`, `DESCRICAO`, `VR_UNITARIO`, `DELIVERY_ID`) VAL
 (1, 'Carne Hamburger artezanal 120g', 2.50, 1002),
 (2, 'Bacon Fatiado 50g', 3.50, 1002),
 (3, 'Ovo (unidade)', 1.00, 1002),
-(4, 'Mussarela', 1.50, 1002),
+(4, 'Mussarela 50g', 1.50, 1002),
 (5, 'Salada Americana', 1.00, 1002),
-(6, 'Molho Especial 50g', 2.00, 1002),
+(6, 'Molho Especial (Ervas finas) 50g', 2.00, 1002),
 (7, 'Molho Barbecue 50g', 3.00, 1002),
 (14, 'Batata Palha', 0.50, 1003),
 (15, 'Queijo tipo \"Requeijão Catupery\"', 1.50, 1003),
 (16, 'Bacon fatiado', 1.50, 1003),
 (17, 'Salada Americana (Alface Crespa, Tomate e Cebola Roxa)', 1.00, 1003),
 (18, 'Molho Especial (Maionese, Alho, Salsa e Condimentos especiais)', 1.20, 1003),
-(19, 'Molho de Maionese c/ Bacon', 3.80, 1002);
+(19, 'Molho Especial (Maionese c/ Bacon) 50g', 3.80, 1002);
 
 -- --------------------------------------------------------
 
@@ -270,7 +269,16 @@ INSERT INTO `itens` (`ITEM_ID`, `PEDIDO_ID`, `PRODUTO_ID`, `ACRESCIMOS`, `OBS`, 
 (133, 1097, 1048, '[]', '', 1.00, 4.50, 0.00, 4.50),
 (134, 1097, 1025, '[]', '', 1.00, 4.80, 0.00, 4.80),
 (135, 1098, 1020, '[{\"EXTRA_ID\":5,\"DESCRICAO\":\"Salada Americana\",\"VR_UNITARIO\":1,\"DELIVERY_ID\":1002},{\"EXTRA_ID\":2,\"DESCRICAO\":\"Bacon Fatiado 50g\",\"VR_UNITARIO\":3.5,\"DELIVERY_ID\":1002}]', '', 1.00, 25.60, 4.50, 30.10),
-(136, 1098, 1025, '[]', '', 1.00, 4.80, 0.00, 4.80);
+(136, 1098, 1025, '[]', '', 1.00, 4.80, 0.00, 4.80),
+(137, 1099, 1018, '[{\"EXTRA_ID\":6,\"DESCRICAO\":\"Molho Especial (Ervas finas) 50g\",\"VR_UNITARIO\":2,\"DELIVERY_ID\":1002},{\"EXTRA_ID\":7,\"DESCRICAO\":\"Molho Barbecue 50g\",\"VR_UNITARIO\":3,\"DELIVERY_ID\":1002}]', 'Sem batata palha', 2.00, 24.90, 5.00, 59.80),
+(138, 1099, 1048, '[]', '', 1.00, 4.50, 0.00, 4.50),
+(139, 1099, 1025, '[]', '', 1.00, 4.80, 0.00, 4.80),
+(140, 1100, 1017, '[{\"EXTRA_ID\":6,\"DESCRICAO\":\"Molho Especial (Ervas finas) 50g\",\"VR_UNITARIO\":2,\"DELIVERY_ID\":1002},{\"EXTRA_ID\":5,\"DESCRICAO\":\"Salada Americana\",\"VR_UNITARIO\":1,\"DELIVERY_ID\":1002}]', 'Sem batata palha por favor.', 1.00, 33.90, 3.00, 36.90),
+(141, 1100, 1069, '[]', '', 1.00, 7.99, 0.00, 7.99),
+(142, 1101, 1018, '[{\"EXTRA_ID\":7,\"DESCRICAO\":\"Molho Barbecue 50g\",\"VR_UNITARIO\":3,\"DELIVERY_ID\":1002},{\"EXTRA_ID\":5,\"DESCRICAO\":\"Salada Americana\",\"VR_UNITARIO\":1,\"DELIVERY_ID\":1002}]', '', 2.00, 24.90, 4.00, 57.80),
+(143, 1101, 1068, '[]', '', 1.00, 4.80, 0.00, 4.80),
+(144, 1101, 1069, '[]', '', 1.00, 7.99, 0.00, 7.99),
+(145, 1101, 1025, '[]', '', 1.00, 4.80, 0.00, 4.80);
 
 -- --------------------------------------------------------
 
@@ -326,7 +334,10 @@ INSERT INTO `pedidos` (`PEDIDO_ID`, `DELIVERY_ID`, `USER_ID`, `DATA`, `ENDERECO_
 (1095, 1002, 100001, '2025-11-09 20:29:46', 'Rua dos Comanches, 870, Santa Monica, Minas Gerais, 31530-250', -19.82723280, -43.98302300, 27.90, 4.00, 0.00, 0.00, 0.00, 0.00, 31.90, 'PRONTO_PARA_RETIRADA'),
 (1096, 1002, 100001, '2025-11-12 20:30:19', 'Rua dos Comanches, 870, Santa Monica, Minas Gerais, 31530-250', -19.82720280, -43.98302970, 55.48, 4.00, 0.00, 0.00, 0.00, 0.00, 59.48, 'PREPARANDO'),
 (1097, 1002, 100001, '2025-12-01 08:50:46', 'Rua Alcídes Lins, 320, Venda Nova, Minas Gerais, 31510-030', -19.81642560, -43.95922110, 88.30, 4.00, 0.00, 0.00, 0.00, 0.00, 92.30, 'NOVO'),
-(1098, 1002, 100001, '2026-02-14 13:30:37', 'Rua dos Comanches, 870, Santa Monica, Minas Gerais, 31530-250', -19.82722880, -43.98300520, 34.90, 4.00, 0.99, 0.40, 3.99, 1.59, 41.88, 'PGTO_PENDENTE');
+(1098, 1002, 100001, '2026-02-14 13:30:37', 'Rua dos Comanches, 870, Santa Monica, Minas Gerais, 31530-250', -19.82722880, -43.98300520, 34.90, 4.00, 0.99, 0.40, 3.99, 1.59, 41.88, 'PGTO_PENDENTE'),
+(1099, 1002, 100001, '2026-12-02 12:15:04', 'Rua dos Comanches 870, Santa Monica, Minas Gerais, 31530-250', -19.82723820, -43.98321430, 69.10, 4.00, 0.99, 0.40, 3.99, 2.96, 77.45, 'PGTO_OK'),
+(1100, 1002, 100001, '2026-12-04 03:22:47', 'Rua dos Comanches, 870, Santa Monica, Minas Gerais, 31530-250', -19.82724180, -43.98319560, 44.89, 4.00, 0.99, 0.40, 3.99, 1.99, 52.27, 'SAIU_PARA_ENTREGA'),
+(1101, 1002, 100001, '2026-12-04 05:31:59', 'Rua dos Comanches, 870, Santa Monica, Minas Gerais, 31530-250', -19.82724160, -43.98321330, 75.39, 4.00, 0.99, 0.40, 3.99, 3.21, 83.99, 'PGTO_PENDENTE');
 
 -- --------------------------------------------------------
 
@@ -363,7 +374,11 @@ INSERT INTO `pix_transactions` (`id`, `orderId`, `value`, `status`, `txid`, `pay
 (13, '1092', 68.30, 'GENERATED', 'PSI00001092', '00020126330014br.gov.bcb.pix011173209341672520400005303986540568.305802BR5918DELIVERYBAIRRO.COM6015BELO HORIZONTE 62150511PSI0000109263040778', '2025-11-08 21:01:05', '2025-11-08 21:01:05'),
 (14, '1095', 31.90, 'GENERATED', 'PSI00001095', '00020126330014br.gov.bcb.pix011173209341672520400005303986540531.905802BR5918DELIVERYBAIRRO.COM6015BELO HORIZONTE 62150511PSI00001095630427A3', '2025-11-12 15:08:19', '2025-11-12 15:08:19'),
 (15, '1094', 39.00, 'GENERATED', 'PSI00001094', '00020126330014br.gov.bcb.pix011173209341672520400005303986540539.005802BR5918DELIVERYBAIRRO.COM6015BELO HORIZONTE 62150511PSI00001094630453D4', '2025-11-12 17:42:55', '2025-11-12 17:42:55'),
-(16, '1097', 92.30, 'GENERATED', 'PSI00001097', '00020126330014br.gov.bcb.pix011173209341672520400005303986540592.305802BR5918DELIVERYBAIRRO.COM6015BELO HORIZONTE 62150511PSI0000109763043E7E', '2025-12-01 08:51:33', '2025-12-01 08:51:33');
+(16, '1097', 92.30, 'GENERATED', 'PSI00001097', '00020126330014br.gov.bcb.pix011173209341672520400005303986540592.305802BR5918DELIVERYBAIRRO.COM6015BELO HORIZONTE 62150511PSI0000109763043E7E', '2025-12-01 08:51:33', '2025-12-01 08:51:33'),
+(17, '1099', 77.45, 'GENERATED', 'PSI00001099', '00020126330014br.gov.bcb.pix011173209341672520400005303986540577.455802BR5918DELIVERYBAIRRO.COM6015BELO HORIZONTE 62150511PSI0000109963047260', '2026-12-02 12:22:58', '2026-12-02 12:22:58'),
+(18, '1100', 52.27, 'GENERATED', 'PSI00001100', '00020126330014br.gov.bcb.pix011173209341672520400005303986540552.275802BR5918DELIVERYBAIRRO.COM6015BELO HORIZONTE 62150511PSI00001100630416D8', '2026-12-04 03:29:22', '2026-12-04 03:29:23'),
+(19, '1101', 83.99, 'GENERATED', 'PSI00001101', '00020126330014br.gov.bcb.pix011173209341672520400005303986540583.995802BR5918DELIVERYBAIRRO.COM6015BELO HORIZONTE 62150511PSI000011016304C94D', '2026-12-04 05:32:52', '2026-12-04 05:32:52'),
+(20, '1098', 41.88, 'GENERATED', 'PSI00001098', '00020126330014br.gov.bcb.pix011173209341672520400005303986540541.885802BR5918DELIVERYBAIRRO.COM6015BELO HORIZONTE 62150511PSI000010986304DCB5', '2026-12-04 22:06:59', '2026-12-04 22:06:59');
 
 -- --------------------------------------------------------
 
@@ -388,20 +403,20 @@ CREATE TABLE `produtos` (
 --
 
 INSERT INTO `produtos` (`PRODUTO_ID`, `DELIVERY_ID`, `PRODUTO_NOME`, `DESCRICAO`, `VR_UNITARIO`, `URL_IMAGEM`, `ITENS_EXTRAS`, `ITENS_OBS`, `CHV`) VALUES
-(1017, 1002, 'X-Tudo', 'Pão, hambúrguer de carne angus, alface, tomate e queijo prato.', 33.90, 'http://srv.deliverybairro.com/uploads/92dc570a-ba22-4cd1-bb0b-6dd8d98e5883.jpg', 'S', 'S', ''),
-(1018, 1002, 'X-Egg Bacon', 'Pão, hambúrguer de carne angus, creme cheese, queijo prato, bacon e ovo.', 24.90, 'http://srv.deliverybairro.com/uploads/72864509-6664-45ef-a877-69a64b187f60.jpg', 'S', 'S', ''),
-(1019, 1002, 'X-Bacon Duplo', 'Pão, 02 hambúrguers de carne angus, salada, queijo prato e bacon.', 27.90, 'http://srv.deliverybairro.com/uploads/89b9de22-0d50-4e93-ba67-af6d37431337.jpg', 'S', 'S', ''),
-(1020, 1002, 'X-Filé Frango', 'Pão, filet de frango picado, creme cheese e queijo prato.', 25.60, 'http://srv.deliverybairro.com/uploads/7d64b5a7-20b9-4fe7-8ed5-8a7597cd9ac3.jpg', 'S', 'S', ''),
+(1017, 1002, 'X-Tudo', 'Pão, hambúrguer de carne angus, alface, tomate e queijo prato.', 33.90, 'https://srv.deliverybairro.com/uploads/92dc570a-ba22-4cd1-bb0b-6dd8d98e5883.jpg', 'S', 'S', ''),
+(1018, 1002, 'X-Egg Bacon', 'Pão, hambúrguer de carne angus, creme cheese, queijo prato, bacon e ovo.', 24.90, 'https://srv.deliverybairro.com/uploads/72864509-6664-45ef-a877-69a64b187f60.jpg', 'S', 'S', ''),
+(1019, 1002, 'X-Bacon Duplo', 'Pão, 02 hambúrguers de carne angus, salada, queijo prato e bacon.', 27.90, 'https://srv.deliverybairro.com/uploads/89b9de22-0d50-4e93-ba67-af6d37431337.jpg', 'S', 'S', ''),
+(1020, 1002, 'X-Filé Frango', 'Pão, filet de frango picado, creme cheese e queijo prato.', 25.60, 'https://srv.deliverybairro.com/uploads/7d64b5a7-20b9-4fe7-8ed5-8a7597cd9ac3.jpg', 'S', 'S', ''),
 (1022, 1003, 'Hot Dog Tradicional', 'Pão de Hot Dog, 1 Salsicha, Ketchup, Maionese e Mostarda', 14.50, 'https://firebasestorage.googleapis.com/v0/b/psi-crm-ca846.appspot.com/o/produtos%2Fhotdog-1.png?alt=media&token=63055b8f-b826-4f23-9348-0649a92c0738', 'S', 'S', ''),
 (1023, 1003, 'Hot Dog Soja', 'Salsicha de soja, requeijão, oregano, cheddar, vinagrete, milho, maionese, batata palha, pure e parmesão (vegetariano ou vegano)', 28.00, 'https://firebasestorage.googleapis.com/v0/b/psi-crm-ca846.appspot.com/o/produtos%2Fhotdog-2.png?alt=media&token=a4556ff9-6e61-465e-9a1a-3482cea3e6e0', 'S', 'S', ''),
 (1024, 1003, 'Hot Dogão', 'Duas salsichas, requeijão, oregano, cheddar, vinagrete, milho, maionese, batata palha, pure e parmesão', 31.00, 'https://firebasestorage.googleapis.com/v0/b/psi-crm-ca846.appspot.com/o/produtos%2Fhotdog-3.png?alt=media&token=00a92e27-fa0e-4ff8-b359-d87e3d5912d6', 'S', 'S', ''),
-(1025, 1002, 'Coca-Cola Lata', 'Refrigerante Coca-Cola lata 350ml', 4.80, 'http://srv.deliverybairro.com/uploads/fb96db90-12f9-464e-9630-5afc9a0356b7.jpg', 'N', 'N', ''),
+(1025, 1002, 'Coca-Cola Lata', 'Refrigerante Coca-Cola lata 350ml', 4.80, 'https://srv.deliverybairro.com/uploads/fb96db90-12f9-464e-9630-5afc9a0356b7.jpg', 'N', 'N', ''),
 (1030, 1001, 'Porção de Fritas + Frango a Passarinho', '300g de Batata Frita a Palito + 300g de Frango Frito a Passarinho + Salada (opcional)', 45.00, 'https://firebasestorage.googleapis.com/v0/b/psi-crm-ca846.appspot.com/o/produtos%2Ffrango%20a%20passarinho%20%2B%20fritas.jpg?alt=media&token=b56f9fb2-0cd8-4d16-9af3-22a2bd9c4912', 'S', 'S', ''),
 (1032, 1001, 'Porção de Frango a Passarinho', '600g de Frango Frito a Passarinho + Salada Americana (opcional)', 38.00, 'https://firebasestorage.googleapis.com/v0/b/psi-crm-ca846.appspot.com/o/produtos%2Ffrango%20a%20passarinho.jpg?alt=media&token=8b81e72c-2657-49e2-8c71-12052282fced', 'S', 'S', ''),
 (1039, 1001, 'Mexidão', 'Arroz, feijão, farofa c/ ovos mexido, calabresa acebolada, ovo frito, bacon', 15.00, 'https://firebasestorage.googleapis.com/v0/b/psi-crm-ca846.appspot.com/o/produtos%2Fmexid%C3%A3o.png?alt=media&token=d2794d1a-367a-42d6-89df-1b10d0ec37e8', 'S', 'S', ''),
 (1040, 1001, 'Espaguete a Bolonhesa', 'Espaguete ao molho Bolonhesa c/ Mussarella', 18.00, 'https://firebasestorage.googleapis.com/v0/b/psi-crm-ca846.appspot.com/o/produtos%2Fespaguete-bolonhesa.png?alt=media&token=665e0aa5-9619-4acc-a8c4-b84194760ff4', 'S', 'S', ''),
 (1041, 1001, 'Janta', 'A escolha, pernil, frango, omelete, arroz feijão espaguete fritas', 15.00, 'https://firebasestorage.googleapis.com/v0/b/psi-crm-ca846.appspot.com/o/produtos%2Fjanta.png?alt=media&token=e74ef0b5-8875-4f7f-abd6-34efddb9358e', 'S', 'S', ''),
-(1048, 1002, 'Guaraná Antárctica Lata', 'Refrigerante de Guaraná, Lata 350ml', 4.50, 'http://srv.deliverybairro.com/uploads/0731ce31-1d8d-4e53-ad90-5ad268f026cd.jpg', 'N', 'N', ''),
+(1048, 1002, 'Guaraná Antárctica Lata', 'Refrigerante de Guaraná, Lata 350ml', 4.50, 'https://srv.deliverybairro.com/uploads/0731ce31-1d8d-4e53-ad90-5ad268f026cd.jpg', 'N', 'N', ''),
 (1053, 1003, 'Guaraná Antártica 350ml', 'Refrigerante de Guaraná, Lata 350ml', 4.50, 'https://firebasestorage.googleapis.com/v0/b/psi-deliverybairro.firebasestorage.app/o/produtos%2Fguaran%C3%A1%20antarctica.jpg?alt=media&token=70dde331-657d-47ad-b2b1-ee2322747aef', 'N', 'N', ''),
 (1054, 1003, 'Coca-Cola 350ml', 'Refrigerante de Cola, Lata 350ml', 4.50, 'https://firebasestorage.googleapis.com/v0/b/psi-deliverybairro.firebasestorage.app/o/produtos%2Fcoca-cola.jpg?alt=media&token=4b9f601d-658e-4be7-a5b3-52157be62045', 'N', 'N', ''),
 (1057, 1001, 'Água Mineral s/ Gás', 'Água Mineral sem Gás, copo 200ml', 2.00, 'https://firebasestorage.googleapis.com/v0/b/psi-crm-ca846.appspot.com/o/produtos%2F%C3%81GUA%20MINERAL%20SEM%20G%C3%81S%20200ML.jpg?alt=media&token=abc0d91a-ee07-4844-a4e1-a5cc29b07741', 'N', 'N', ''),
@@ -409,9 +424,9 @@ INSERT INTO `produtos` (`PRODUTO_ID`, `DELIVERY_ID`, `PRODUTO_NOME`, `DESCRICAO`
 (1061, 1001, 'Refrigerante Coca-Cola 350ml', 'Refrigerante de Cola, Lata 350ml', 4.80, 'https://firebasestorage.googleapis.com/v0/b/psi-crm-ca846.appspot.com/o/produtos%2FCOCA-COLA.jpg?alt=media&token=bb15e4ec-18d9-4439-861f-064a623394b6', 'N', 'N', ''),
 (1062, 1001, 'Refrigerante Guaraná Antártica 350ml', 'Refrigerante de Guaraná, Lata 350ml', 4.80, 'https://firebasestorage.googleapis.com/v0/b/psi-crm-ca846.appspot.com/o/produtos%2FGUARAN%C3%81%20ANTARCTICA%20350%20ML.jpg?alt=media&token=89db11b1-2ad1-4026-9913-1fda702d8ef3', 'N', 'N', ''),
 (1063, 1001, 'Cerveja Brahma 350ml', 'Cerveja Brahma Chopp Lata 350ml', 7.59, 'https://firebasestorage.googleapis.com/v0/b/psi-crm-ca846.appspot.com/o/produtos%2FCERVEJA%20BRAHMA%20LATA.jpg?alt=media&token=1ab1d965-a44b-4eae-8086-45bd20b07787', 'N', 'N', ''),
-(1068, 1002, 'Água Mineral Gasosa 300ml', 'Água Mineral c/ Gás Natural\nGarrafa c/ 300ml', 4.80, 'http://srv.deliverybairro.com/uploads/ba85a938-6881-492d-9728-5c2292a4b7f7.jpg', 'S', 'S', ''),
-(1069, 1002, 'Cerveja Brahma Lata 355ml', 'Cerveja Brahma Chopp Lata 355ml', 7.99, 'http://srv.deliverybairro.com/uploads/35d8ebfb-2737-41a7-9901-f6fc388f65c8.jpg', 'N', 'N', ''),
-(1070, 1002, 'X-Burguer Gourmet', 'Carne de Hamburguer Especial 200gr Grelhado,\nAlface, Rúcula, Cebola Roxa, Tomate, Queijo Cheddar, Pão Especial', 35.00, 'http://srv.deliverybairro.com/uploads/14555085-4f5f-4481-8533-5ee1a2a348d0.jpg', 'S', 'S', ''),
+(1068, 1002, 'Água Mineral Gasosa 300ml', 'Água Mineral c/ Gás Natural\nGarrafa c/ 300ml', 4.80, 'https://srv.deliverybairro.com/uploads/ba85a938-6881-492d-9728-5c2292a4b7f7.jpg', 'S', 'S', ''),
+(1069, 1002, 'Cerveja Brahma Lata 355ml', 'Cerveja Brahma Chopp Lata 355ml', 7.99, 'https://srv.deliverybairro.com/uploads/35d8ebfb-2737-41a7-9901-f6fc388f65c8.jpg', 'N', 'N', ''),
+(1070, 1002, 'X-Burguer Gourmet', 'Carne de Hamburguer Especial 200gr Grelhado,\nAlface, Rúcula, Cebola Roxa, Tomate, Queijo Cheddar, Pão Especial', 35.00, 'https://srv.deliverybairro.com/uploads/14555085-4f5f-4481-8533-5ee1a2a348d0.jpg', 'S', 'S', ''),
 (1071, 1006, 'Cerveja Brahma Litrinho ', 'Cerveja Brahma Litrinho 300 ml', 5.50, 'https://placehold.co/500', 'N', 'N', '1');
 
 -- --------------------------------------------------------
@@ -452,7 +467,10 @@ INSERT INTO `system_logs` (`LOG_ID`, `ADMIN_ID`, `ACTION`, `ENTITY_TYPE`, `ENTIT
 (13, 1, 'LOGIN', NULL, NULL, 'Admin login realizado', '::ffff:127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36', '2026-02-14 16:52:18'),
 (14, 1, 'LOGIN', NULL, NULL, 'Admin login realizado', '::ffff:127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36', '2026-07-21 18:30:16'),
 (15, 1, 'LOGIN', NULL, NULL, 'Admin login realizado', '::ffff:127.0.0.1', 'Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36', '2026-08-08 20:59:57'),
-(16, 1, 'LOGIN', NULL, NULL, 'Admin login realizado', '::ffff:127.0.0.1', 'Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36', '2026-08-08 21:04:51');
+(16, 1, 'LOGIN', NULL, NULL, 'Admin login realizado', '::ffff:127.0.0.1', 'Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36', '2026-08-08 21:04:51'),
+(17, 1, 'LOGIN', NULL, NULL, 'Admin login realizado', '::ffff:127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-12-01 17:57:03'),
+(18, 1, 'LOGIN', NULL, NULL, 'Admin login realizado', '::ffff:127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-12-01 20:40:28'),
+(19, 1, 'LOGIN', NULL, NULL, 'Admin login realizado', '::ffff:127.0.0.1', 'Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', '2026-12-01 22:30:51');
 
 -- --------------------------------------------------------
 
@@ -706,7 +724,43 @@ INSERT INTO `userlog` (`ID`, `USER_ID`, `IP_ADDRESS`, `DT_ACCESS`, `TOKEN`, `EXP
 (143, 1002, '201.80.0.162', '2026-11-26 19:53:35', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMiwidHlwZSI6ImRlbGl2ZXJ5IiwiZHRfYWNjZXNzIjoiMjAyNi0xMS0yNiAxOTo1MzozNSIsImNodiI6IjEiLCJpYXQiOjE3OTU3MzM2MTUsImV4cCI6MTc5NTc0NDQxNX0.o3T0dlonMBC1yKJxBgrDO5GXYPGd6wiK-RMIjakosck', '2026-11-26 22:53:35', '1'),
 (144, 1002, '201.80.0.162', '2026-11-27 17:12:31', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMiwidHlwZSI6ImRlbGl2ZXJ5IiwiZHRfYWNjZXNzIjoiMjAyNi0xMS0yNyAxNzoxMjozMSIsImNodiI6IjEiLCJpYXQiOjE3OTU4MTAzNTEsImV4cCI6MTc5NTgyMTE1MX0.TSAkAnXppa1P1wCL1an0GCi1Uj4hAyeWkVZ0XV0NHkU', '2026-11-27 20:12:31', '1'),
 (145, 1002, '201.80.0.162', '2026-11-28 13:15:36', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMiwidHlwZSI6ImRlbGl2ZXJ5IiwiZHRfYWNjZXNzIjoiMjAyNi0xMS0yOCAxMzoxNTozNiIsImNodiI6IjEiLCJpYXQiOjE3OTU4ODI1MzYsImV4cCI6MTc5NTg5MzMzNn0.UjobT6MN92LWyFdpmuny2s9UEV9wKJ8xaXt2gC8_njo', '2026-11-28 16:15:36', '1'),
-(146, 1002, '201.80.0.162', '2026-11-28 13:15:52', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMiwidHlwZSI6ImRlbGl2ZXJ5IiwiZHRfYWNjZXNzIjoiMjAyNi0xMS0yOCAxMzoxNTo1MiIsImNodiI6IjEiLCJpYXQiOjE3OTU4ODI1NTIsImV4cCI6MTc5NTg5MzM1Mn0.MjOQZu1hSFtLTF_EDP4HdwsIr552OH4SrBOQ0z9WISE', '2026-11-28 16:15:52', '1');
+(146, 1002, '201.80.0.162', '2026-11-28 13:15:52', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMiwidHlwZSI6ImRlbGl2ZXJ5IiwiZHRfYWNjZXNzIjoiMjAyNi0xMS0yOCAxMzoxNTo1MiIsImNodiI6IjEiLCJpYXQiOjE3OTU4ODI1NTIsImV4cCI6MTc5NTg5MzM1Mn0.MjOQZu1hSFtLTF_EDP4HdwsIr552OH4SrBOQ0z9WISE', '2026-11-28 16:15:52', '1'),
+(147, 1002, '201.80.0.162', '2026-11-28 13:40:05', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMiwidHlwZSI6ImRlbGl2ZXJ5IiwiZHRfYWNjZXNzIjoiMjAyNi0xMS0yOCAxMzo0MDowNSIsImNodiI6IjEiLCJpYXQiOjE3OTU4ODQwMDUsImV4cCI6MTc5NTg5NDgwNX0._OBnT7eDLtOKBoJKaSOrSG7LTLHojmWEernbrhNPFsM', '2026-11-28 16:40:05', '1'),
+(148, 100001, '201.80.0.162', '2026-12-01 15:34:05', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMDAxLCJ0eXBlIjoidXNlciIsImR0X2FjY2VzcyI6IjIwMjYtMTItMDEgMTU6MzQ6MDUiLCJjaHYiOiIxIiwiaWF0IjoxNzk2MTUwMDQ1LCJleHAiOjE3OTYxNjA4NDV9.sogSQ7Ou9XIb9rQ_8n_s67JFWVidx0om2CGktO5q2v0', '2026-12-01 18:34:05', '1'),
+(149, 100001, '201.80.0.162', '2026-12-01 16:01:57', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMDAxLCJ0eXBlIjoidXNlciIsImR0X2FjY2VzcyI6IjIwMjYtMTItMDEgMTY6MDE6NTciLCJjaHYiOiIxIiwiaWF0IjoxNzk2MTUxNzE3LCJleHAiOjE3OTYxNjI1MTd9.cr3-1xkGRnRwqkxNmehBqMPKC_NUlb6sfUejMWvrnLI', '2026-12-01 19:01:57', '1'),
+(150, 100001, '201.80.0.162', '2026-12-01 16:58:33', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMDAxLCJ0eXBlIjoidXNlciIsImR0X2FjY2VzcyI6IjIwMjYtMTItMDEgMTY6NTg6MzMiLCJjaHYiOiIxIiwiaWF0IjoxNzk2MTU1MTEzLCJleHAiOjE3OTYxNjU5MTN9.jNPvaUu9Jbb7W-k3vIKiVB5nsHUEFNMLsEXB8Lp689k', '2026-12-01 19:58:33', '1'),
+(151, 1002, '201.80.0.162', '2026-12-01 17:27:21', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMiwidHlwZSI6ImRlbGl2ZXJ5IiwiZHRfYWNjZXNzIjoiMjAyNi0xMi0wMSAxNzoyNzoyMSIsImNodiI6IjEiLCJpYXQiOjE3OTYxNTY4NDEsImV4cCI6MTc5NjE2NzY0MX0.HtLHD2cMuJ64U-Gwvqz-xs59OnhaVUc2J3vpvwigluQ', '2026-12-01 20:27:21', '1'),
+(152, 100001, '201.80.0.162', '2026-12-01 17:29:21', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMDAxLCJ0eXBlIjoidXNlciIsImR0X2FjY2VzcyI6IjIwMjYtMTItMDEgMTc6Mjk6MjEiLCJjaHYiOiIxIiwiaWF0IjoxNzk2MTU2OTYxLCJleHAiOjE3OTYxNjc3NjF9.WZR6KK4Ua7xd62_Hi3R6Q3t4HZMUZPzgRQNoVji1vDY', '2026-12-01 20:29:21', '1'),
+(153, 1001, '201.80.0.162', '2026-12-01 17:34:41', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMSwidHlwZSI6ImRlbGl2ZXJ5IiwiZHRfYWNjZXNzIjoiMjAyNi0xMi0wMSAxNzozNDo0MSIsImNodiI6IjEiLCJpYXQiOjE3OTYxNTcyODEsImV4cCI6MTc5NjE2ODA4MX0.KEMC5dR3TGtZ-PxaRk7qJUYv1rrrc_n4FSympBWELGU', '2026-12-01 20:34:41', '1'),
+(154, 1003, '201.80.0.162', '2026-12-01 17:35:21', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMywidHlwZSI6ImRlbGl2ZXJ5IiwiZHRfYWNjZXNzIjoiMjAyNi0xMi0wMSAxNzozNToyMSIsImNodiI6IjEiLCJpYXQiOjE3OTYxNTczMjEsImV4cCI6MTc5NjE2ODEyMX0.ot49zGtUBF6PVIOw9HoZKcZJ70ZEnJMhU_B-zGtdmi4', '2026-12-01 20:35:21', '1'),
+(155, 1001, '201.80.0.162', '2026-12-01 17:35:44', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMSwidHlwZSI6ImRlbGl2ZXJ5IiwiZHRfYWNjZXNzIjoiMjAyNi0xMi0wMSAxNzozNTo0NCIsImNodiI6IjEiLCJpYXQiOjE3OTYxNTczNDQsImV4cCI6MTc5NjE2ODE0NH0.D2w46PL7nalJ_Dou56mwR16wap_VRYUBpbvwNXOfxAA', '2026-12-01 20:35:44', '1'),
+(156, 1002, '201.80.0.162', '2026-12-01 17:36:40', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMiwidHlwZSI6ImRlbGl2ZXJ5IiwiZHRfYWNjZXNzIjoiMjAyNi0xMi0wMSAxNzozNjo0MCIsImNodiI6IjEiLCJpYXQiOjE3OTYxNTc0MDAsImV4cCI6MTc5NjE2ODIwMH0.9B9o0vsjpjxxskX0Ba0gsmIMdmO4-xs3cEkYn5O2wgA', '2026-12-01 20:36:40', '1'),
+(157, 1006, '201.80.0.162', '2026-12-01 17:39:32', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwNiwidHlwZSI6ImRlbGl2ZXJ5IiwiZHRfYWNjZXNzIjoiMjAyNi0xMi0wMSAxNzozOTozMiIsImNodiI6IjEiLCJpYXQiOjE3OTYxNTc1NzIsImV4cCI6MTc5NjE2ODM3Mn0.UgqV69tMDdOZR5mKFemf_J8CrpRaHV0R_lDOGghPe3o', '2026-12-01 20:39:32', '1'),
+(158, 1002, '201.80.0.162', '2026-12-01 19:10:23', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMiwidHlwZSI6ImRlbGl2ZXJ5IiwiZHRfYWNjZXNzIjoiMjAyNi0xMi0wMSAxOToxMDoyMyIsImNodiI6IjEiLCJpYXQiOjE3OTYxNjMwMjMsImV4cCI6MTc5NjE3MzgyM30.Tb-84Fxt31GDs9XTomI7cApZKaFKv-OWd3SxhOcDcmI', '2026-12-01 22:10:23', '1'),
+(159, 1002, '201.80.0.162', '2026-12-02 07:45:14', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMiwidHlwZSI6ImRlbGl2ZXJ5IiwiZHRfYWNjZXNzIjoiMjAyNi0xMi0wMiAwNzo0NToxNCIsImNodiI6IjEiLCJpYXQiOjE3OTYyMDgzMTQsImV4cCI6MTc5NjIxOTExNH0.5mm7vQES-p88eDZsQTx3OL1K_tPLrTv1I2e-g7cTaqg', '2026-12-02 10:45:14', '1'),
+(160, 1002, '201.80.0.162', '2026-12-02 07:50:32', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMiwidHlwZSI6ImRlbGl2ZXJ5IiwiZHRfYWNjZXNzIjoiMjAyNi0xMi0wMiAwNzo1MDozMiIsImNodiI6IjEiLCJpYXQiOjE3OTYyMDg2MzIsImV4cCI6MTc5NjIxOTQzMn0.t55lpcVfxhw8wqjFg4uDScAgfUuqVBqWUZgjBvCTK1E', '2026-12-02 10:50:32', '1'),
+(161, 1002, '201.80.0.162', '2026-12-02 07:50:41', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMiwidHlwZSI6ImRlbGl2ZXJ5IiwiZHRfYWNjZXNzIjoiMjAyNi0xMi0wMiAwNzo1MDo0MSIsImNodiI6IjEiLCJpYXQiOjE3OTYyMDg2NDEsImV4cCI6MTc5NjIxOTQ0MX0.k06TUXpxJZSHxSZIhVjpy7IAmTv-6K4ZDuWbEcNhaqo', '2026-12-02 10:50:41', '1'),
+(162, 1002, '201.80.0.162', '2026-12-02 07:58:41', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMiwidHlwZSI6ImRlbGl2ZXJ5IiwiZHRfYWNjZXNzIjoiMjAyNi0xMi0wMiAwNzo1ODo0MSIsImNodiI6IjEiLCJpYXQiOjE3OTYyMDkxMjEsImV4cCI6MTc5NjIxOTkyMX0.wlq6t-lRz2m_UwQQxxikbAV_v_OO8VftK9f0ZyQq7GI', '2026-12-02 10:58:41', '1'),
+(163, 1002, '201.80.0.162', '2026-12-02 08:10:12', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMiwidHlwZSI6ImRlbGl2ZXJ5IiwiZHRfYWNjZXNzIjoiMjAyNi0xMi0wMiAwODoxMDoxMiIsImNodiI6IjEiLCJpYXQiOjE3OTYyMDk4MTIsImV4cCI6MTc5NjIyMDYxMn0.UrZ2I2CzfZUIxuQTX0GA6tm8sSZ1W9eieMQX4Fe-qMk', '2026-12-02 11:10:12', '1'),
+(164, 100001, '201.80.0.162', '2026-12-02 08:12:30', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMDAxLCJ0eXBlIjoidXNlciIsImR0X2FjY2VzcyI6IjIwMjYtMTItMDIgMDg6MTI6MzAiLCJjaHYiOiIxIiwiaWF0IjoxNzk2MjA5OTUwLCJleHAiOjE3OTYyMjA3NTB9.FD5l4TqBhNbnCuBRjBTLKaJtSSue1xPRDWQQ-6P7Uc0', '2026-12-02 11:12:30', '1'),
+(165, 100001, '201.80.0.162', '2026-12-02 08:31:02', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMDAxLCJ0eXBlIjoidXNlciIsImR0X2FjY2VzcyI6IjIwMjYtMTItMDIgMDg6MzE6MDIiLCJjaHYiOiIxIiwiaWF0IjoxNzk2MjExMDYyLCJleHAiOjE3OTYyMjE4NjJ9.v8opK_SpW00pBOTTSjX1Rr9uoKVr5U-ZX41DG6PRGQw', '2026-12-02 11:31:02', '1'),
+(166, 1002, '201.80.0.162', '2026-12-02 09:22:00', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMiwidHlwZSI6ImRlbGl2ZXJ5IiwiZHRfYWNjZXNzIjoiMjAyNi0xMi0wMiAwOToyMjowMCIsImNodiI6IjEiLCJpYXQiOjE3OTYyMTQxMjAsImV4cCI6MTc5NjIyNDkyMH0.gZlJD0AHvHAZM5ZJeXpYpPt-NOGG0UQKi7_gX-5tUP4', '2026-12-02 12:22:00', '1'),
+(167, 100001, '201.80.0.162', '2026-12-03 21:27:23', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMDAxLCJ0eXBlIjoidXNlciIsImR0X2FjY2VzcyI6IjIwMjYtMTItMDMgMjE6Mjc6MjMiLCJjaHYiOiIxIiwiaWF0IjoxNzk2MzQ0MDQzLCJleHAiOjE3OTYzNTQ4NDN9.2F4gWmPVpmqUfFdtNtM5sdy6jz3Ga6lU2RkNAO8jVXc', '2026-12-04 00:27:23', '1'),
+(168, 100001, '201.80.0.162', '2026-12-03 21:39:12', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMDAxLCJ0eXBlIjoidXNlciIsImR0X2FjY2VzcyI6IjIwMjYtMTItMDMgMjE6Mzk6MTIiLCJjaHYiOiIxIiwiaWF0IjoxNzk2MzQ0NzUyLCJleHAiOjE3OTYzNTU1NTJ9.1o3wB4a7trP7Jqb77h6H010TjisQZXSrFMsKHJmV6i0', '2026-12-04 00:39:12', '1'),
+(169, 100001, '201.80.0.162', '2026-12-03 22:23:27', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMDAxLCJ0eXBlIjoidXNlciIsImR0X2FjY2VzcyI6IjIwMjYtMTItMDMgMjI6MjM6MjciLCJjaHYiOiIxIiwiaWF0IjoxNzk2MzQ3NDA3LCJleHAiOjE3OTYzNTgyMDd9.IxMSq3zVzWnRi1EyE4x-NuFUFAJ5ZJzz-Y59JKf0K8Q', '2026-12-04 01:23:27', '1'),
+(170, 100001, '201.80.0.162', '2026-12-03 23:08:37', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMDAxLCJ0eXBlIjoidXNlciIsImR0X2FjY2VzcyI6IjIwMjYtMTItMDMgMjM6MDg6MzciLCJjaHYiOiIxIiwiaWF0IjoxNzk2MzUwMTE3LCJleHAiOjE3OTYzNjA5MTd9.jSsbUVnBWZwAhMP3dRCdBHKMw-DfqkfXdDuO1wid4UI', '2026-12-04 02:08:37', '1'),
+(171, 100001, '201.80.0.162', '2026-12-03 23:15:38', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMDAxLCJ0eXBlIjoidXNlciIsImR0X2FjY2VzcyI6IjIwMjYtMTItMDMgMjM6MTU6MzgiLCJjaHYiOiIxIiwiaWF0IjoxNzk2MzUwNTM4LCJleHAiOjE3OTYzNjEzMzh9.zO87EVEHZaIYmxxVyKJjah_AkWYHAs09HwO4NKogIr4', '2026-12-04 02:15:38', '1'),
+(172, 1002, '201.80.0.162', '2026-12-03 23:18:59', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMiwidHlwZSI6ImRlbGl2ZXJ5IiwiZHRfYWNjZXNzIjoiMjAyNi0xMi0wMyAyMzoxODo1OSIsImNodiI6IjEiLCJpYXQiOjE3OTYzNTA3MzksImV4cCI6MTc5NjM2MTUzOX0.EJQQOPF78ySvOtL9emqhfRsZqtCZGaVgSTqbq_I6rb4', '2026-12-04 02:18:59', '1'),
+(173, 100001, '201.80.0.162', '2026-12-04 01:03:10', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMDAxLCJ0eXBlIjoidXNlciIsImR0X2FjY2VzcyI6IjIwMjYtMTItMDQgMDE6MDM6MTAiLCJjaHYiOiIxIiwiaWF0IjoxNzk2MzU2OTkwLCJleHAiOjE3OTYzNjc3OTB9.XrTaMCbIBwlLLRP7-4I8eKTGCmvb5cTNjQ4hIcTuFM8', '2026-12-04 04:03:10', '1');
+INSERT INTO `userlog` (`ID`, `USER_ID`, `IP_ADDRESS`, `DT_ACCESS`, `TOKEN`, `EXPIRATION_TIME`, `CHV`) VALUES
+(174, 100001, '201.80.0.162', '2026-12-04 01:26:47', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMDAxLCJ0eXBlIjoidXNlciIsImR0X2FjY2VzcyI6IjIwMjYtMTItMDQgMDE6MjY6NDciLCJjaHYiOiIxIiwiaWF0IjoxNzk2MzU4NDA3LCJleHAiOjE3OTYzNjkyMDd9.RDuBjusjEZo9KZP4CM0S674E0x5vRHc-KEHYjiVdg5c', '2026-12-04 04:26:47', '1'),
+(175, 100001, '201.80.0.162', '2026-12-04 15:01:02', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMDAxLCJ0eXBlIjoidXNlciIsImR0X2FjY2VzcyI6IjIwMjYtMTItMDQgMTU6MDE6MDIiLCJjaHYiOiIxIiwiaWF0IjoxNzk2NDA3MjYyLCJleHAiOjE3OTY0MTgwNjJ9.TdsnT2OsTACa0x4bVi23-Luwv9ZpXHtafjWBI64rGt4', '2026-12-04 18:01:02', '1'),
+(176, 100001, '201.80.0.162', '2026-12-04 15:05:12', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMDAxLCJ0eXBlIjoidXNlciIsImR0X2FjY2VzcyI6IjIwMjYtMTItMDQgMTU6MDU6MTIiLCJjaHYiOiIxIiwiaWF0IjoxNzk2NDA3NTEyLCJleHAiOjE3OTY0MTgzMTJ9.sJM2YK8DiTWzO55elKUvNRpo-EjitexwcuuXnTcl3rQ', '2026-12-04 18:05:12', '1'),
+(177, 100001, '201.80.0.162', '2026-12-04 18:06:01', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMDAxLCJ0eXBlIjoidXNlciIsImR0X2FjY2VzcyI6IjIwMjYtMTItMDQgMTg6MDY6MDEiLCJjaHYiOiIxIiwiaWF0IjoxNzk2NDE4MzYxLCJleHAiOjE3OTY0MjkxNjF9.bm53_hO1K0O-mZZIn09x1tZqmUpt6VOEAs-CSyneyPY', '2026-12-04 21:06:01', '1'),
+(178, 1002, '201.80.0.162', '2026-12-04 18:07:33', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMiwidHlwZSI6ImRlbGl2ZXJ5IiwiZHRfYWNjZXNzIjoiMjAyNi0xMi0wNCAxODowNzozMyIsImNodiI6IjEiLCJpYXQiOjE3OTY0MTg0NTMsImV4cCI6MTc5NjQyOTI1M30.P9DjOzPZPIdyAAt5P5AMhKmVmD7wga0l81YxYWvdVUI', '2026-12-04 21:07:33', '1'),
+(179, 100001, '201.80.0.162', '2026-12-04 18:10:48', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMDAxLCJ0eXBlIjoidXNlciIsImR0X2FjY2VzcyI6IjIwMjYtMTItMDQgMTg6MTA6NDgiLCJjaHYiOiIxIiwiaWF0IjoxNzk2NDE4NjQ4LCJleHAiOjE3OTY0Mjk0NDh9.AL_mkGoOEY03RUU7GqBCLZaErELk-ScbBF92fUQUaIU', '2026-12-04 21:10:48', '1'),
+(180, 100001, '201.80.0.162', '2026-12-04 18:11:40', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMDAxLCJ0eXBlIjoidXNlciIsImR0X2FjY2VzcyI6IjIwMjYtMTItMDQgMTg6MTE6NDAiLCJjaHYiOiIxIiwiaWF0IjoxNzk2NDE4NzAwLCJleHAiOjE3OTY0Mjk1MDB9.FBITUii6YTzc_QYpyTZRJSjdeBAsmh7nlOtNUNkcBp0', '2026-12-04 21:11:40', '1'),
+(181, 100001, '201.80.0.162', '2026-12-04 18:15:38', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTAwMDAxLCJ0eXBlIjoidXNlciIsImR0X2FjY2VzcyI6IjIwMjYtMTItMDQgMTg6MTU6MzgiLCJjaHYiOiIxIiwiaWF0IjoxNzk2NDE4OTM4LCJleHAiOjE3OTY0Mjk3Mzh9.sKyYKa4KRushJMg8LkuTHkFIoN1h2BxE452U7Dq-Y54', '2026-12-04 21:15:38', '1');
 
 -- --------------------------------------------------------
 
@@ -731,7 +785,10 @@ CREATE TABLE `usuarios` (
 
 INSERT INTO `usuarios` (`USER_ID`, `NOME`, `SOBRENOME`, `TELEFONE`, `EMAIL`, `PASSWORD`, `URL_IMAGEM`, `CHV`) VALUES
 (100001, 'Ezequias', 'Martins', '(31) 98410-7540', 'ezequiasmartins@gmail.com', '*1A030512019B7B4B97167D5515EBB6C7105EB12F', '', '1'),
-(100002, 'Zé', 'das Couves', '(31) 98410-0000', 'zedascouves@email.com', '*1A030512019B7B4B97167D5515EBB6C7105EB12F', '', '1');
+(100002, 'Zé', 'das Couves', '(31) 98410-0000', 'zedascouves@email.com', '*1A030512019B7B4B97167D5515EBB6C7105EB12F', '', '1'),
+(100003, 'José', 'Antônio', '(31) 98775-9781', 'joseantoniodeoliveira71@gmail.com', '*1A030512019B7B4B97167D5515EBB6C7105EB12F', '', '1'),
+(100004, 'Maria', 'das Graças', '(31) 9999-9999', 'mariadg@email.com', '*1A030512019B7B4B97167D5515EBB6C7105EB12F', '', '1'),
+(100005, 'José', 'Carlos dos Santos', '(31) 98651-1043', 'josecarlossantos0659@gmail.com', '*1A030512019B7B4B97167D5515EBB6C7105EB12F', '', '1');
 
 --
 -- Índices para tabelas despejadas
@@ -904,19 +961,19 @@ ALTER TABLE `extras`
 -- AUTO_INCREMENT de tabela `itens`
 --
 ALTER TABLE `itens`
-  MODIFY `ITEM_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=137;
+  MODIFY `ITEM_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=146;
 
 --
 -- AUTO_INCREMENT de tabela `pedidos`
 --
 ALTER TABLE `pedidos`
-  MODIFY `PEDIDO_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1099;
+  MODIFY `PEDIDO_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1102;
 
 --
 -- AUTO_INCREMENT de tabela `pix_transactions`
 --
 ALTER TABLE `pix_transactions`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
 -- AUTO_INCREMENT de tabela `produtos`
@@ -928,7 +985,7 @@ ALTER TABLE `produtos`
 -- AUTO_INCREMENT de tabela `system_logs`
 --
 ALTER TABLE `system_logs`
-  MODIFY `LOG_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+  MODIFY `LOG_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 
 --
 -- AUTO_INCREMENT de tabela `taxa`
@@ -958,13 +1015,13 @@ ALTER TABLE `taxas_exceptions`
 -- AUTO_INCREMENT de tabela `userlog`
 --
 ALTER TABLE `userlog`
-  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=147;
+  MODIFY `ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=182;
 
 --
 -- AUTO_INCREMENT de tabela `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `USER_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=100003;
+  MODIFY `USER_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=100006;
 
 --
 -- Restrições para tabelas despejadas

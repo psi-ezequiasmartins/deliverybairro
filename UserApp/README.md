@@ -47,3 +47,33 @@ Desenvolvido por <a href="https://github.com/psi-ezequiasmartins" target="_blank
 ## Contato
 <p>Email: ezequiasmartins@gmail.com<br />Telefone: (31) 98410-7540 WhatsApp<br />Telegram: t.me/psi_software</p>
 
+## Build Expo EAS-CLI 03-12-2026 22:47 Git ref: 32eb263
+
+  ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+  █ ▄▄▄▄▄ █▄▀▀▄▄ ▄█▀  ▀█▀ █▄  █▀█ ▄▄▄▄▄ █
+  █ █   █ ███▄█  █ ▄▀ ▄ ▄█▄▄ ▄  █ █   █ █
+  █ █▄▄▄█ ██▄▀▄▀█ ██▄█▄█▄▄▀▀▀██▄█ █▄▄▄█ █
+  █▄▄▄▄▄▄▄█ █ ▀▄▀▄█ █ ▀ █ █▄▀▄█ █▄▄▄▄▄▄▄█
+  █▄▄▀▄▄▀▄▀▀ ▄▄ ██▀ ▄▄▀ ██▀█▀  ██▄▀▀██▀▄█
+  ██▄█▄▀▀▄█ ▀▀▄ ▄█ █ ▀▀▀██▄▀█▀▄ ▄▄▄▄▄ ▄▄█
+  ██  ▄▀█▄ ▄█▀ ▄█   █▄█ ██ ▄▀▀ ▀█▄▄▀ ▀ ▄█
+  █▄  ▀█▄▄ ▀█▀██▄▄ ▄█▄  ▄███▄█▄█▀▄▀▄█▀▄ █
+  █ ▀▄▀▄ ▄▀▄▄ ▄▄▄  █▀▄▀▀█▄▄▄▄▀ █▀▄██ ▄▄▄█
+  █   ▄▀█▄ █▀  ▀▀  ▀█▄ ▄█▄  ▀  ▄▀█▄▀▀██ █
+  █▀ ██  ▄  ▀█▀▀██ ▀▄▀ █▄▀ ▄█▄▀█ ▄▀  ▀ ▄█
+  ██ ▄▄█▀▄ █▄█ ▄█ ▄█ ██ ▄█▄███▄▄█  ▄▀▀▀ █
+  █▀▄▀  ▄▄▀▄█▀ ▀▀▀ █▀ █▄█▀▀▄█▀  █▄▄▀█▀▀▄█
+  █ ▄██▄█▄███▄█▄██▄███▄ ▄ ▀ ▄█ █▄█ ▀  ▄ █
+  █▄██▄█▄▄█ ██▄▄▄ ▀▀▀▄  █▄▄█ ██ ▄▄▄ █  ██
+  █ ▄▄▄▄▄ ██▄▀ ▄ ▀ ▀█▀ █▄▄▄ ▀▀█ █▄█  ▄█▄█
+  █ █   █ █  █▀▄█  ▀▄▄ ▄▀ ▀██▄ ▄  ▄▄ █▄▄█
+  █ █▄▄▄█ █▀  ▄ ▄   ▀▀▀▄█▄▄█▄  ██▀▄ █ ▀ █
+  █▄▄▄▄▄▄▄█▄▄▄▄██▄▄▄██▄▄███▄█▄█▄▄▄██▄██▄█
+
+
+🤖 Open this link on your Android devices (or scan the QR code) to install the app:
+https://expo.dev/accounts/ezequiasmartins/projects/UserApp/builds/8eb6413e-66c7-47ff-9de6-21c4c2fd43eb
+
+√ Install and run the Android build on an emulator? ... no
+
+D:\psi_software\psi-delivery\UserApp>

@@ -436,6 +436,9 @@ export default function Perfil() {
 }
 
 const styles = StyleSheet.create({
+  content: {
+    paddingHorizontal: 10,
+  },
   safearea: {
     flex: 1,
     backgroundColor: "#FFF"

@@ -2,7 +2,8 @@
  * src/components/Order/Item.js
  */
 
-import { View, Text, Image, StyleSheet } from "react-native";
+import { View, Text, StyleSheet } from "react-native";
+import ProductImage from "../ProductImage";
 
 export default function Item({ dish }) {
   return (
@@ -12,7 +13,7 @@ export default function Item({ dish }) {
         <Text style={styles.qtd}>{dish?.QTD} x R$ {parseFloat(dish?.VR_UNITARIO).toFixed(2)}</Text>
         <Text style={styles.total}>TOTAL R$ {parseFloat(dish?.QTD * dish?.VR_UNITARIO).toFixed(2)}</Text>
       </View>
-      <Image style={styles.imagem} source={{uri: dish?.URL_IMAGEM}} />
+      <ProductImage style={styles.imagem} uri={dish?.URL_IMAGEM} />
     </View>
   );
 };

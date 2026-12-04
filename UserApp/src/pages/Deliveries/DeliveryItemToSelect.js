@@ -3,11 +3,12 @@
 */
 
 import React, { useState, useEffect, useContext } from "react";
-import { View, FlatList, Text, TextInput, Image, TouchableOpacity, ScrollView, StyleSheet } from "react-native";
+import { View, FlatList, Text, TextInput, TouchableOpacity, ScrollView, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { CartContext } from "../../contexts/CartContext";
 
 import DeliveryListExtra from './DeliveryListExtra';
+import ProductImage from "../../components/ProductImage";
 import api, { isDevelopment } from "../../config/apiAxios";
 
 export default function DeliveryItemToSelect({ produto, id, close }) {
@@ -83,7 +84,7 @@ export default function DeliveryItemToSelect({ produto, id, close }) {
               </TouchableOpacity>
 
               <View style={styles.card}>
-                <Image style={styles.image} source={{ uri: (item?.URL_IMAGEM === "" ? "https://via.placeholder.com/500x500" : item?.URL_IMAGEM) }} />
+                <ProductImage style={styles.image} uri={item?.URL_IMAGEM} />
                 <Text style={styles.title}>{item?.PRODUTO_NOME}</Text>
                 <Text style={styles.description}>{item?.DESCRICAO}</Text>
                 <Text style={styles.summary}>R$ {parseFloat(item?.VR_UNITARIO).toFixed(2)}</Text>

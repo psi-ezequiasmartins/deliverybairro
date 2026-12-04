@@ -3,8 +3,9 @@
  */
 
 import { useState, useEffect } from 'react';
-import { View, Text, Image, TouchableOpacity, FlatList, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, FlatList, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import ProductImage from '../ProductImage';
 
 // import api from '../../config/apiAxios';
 
@@ -49,7 +50,7 @@ export default function BasketItem({ item, AddQtd, RemoveQtd, updateTotal }) {
     <View style={styles.container}>
       <View>
         <View>
-          <Image style={styles.imagem} source={{ uri: item?.URL_IMAGEM }} />
+          <ProductImage style={styles.imagem} uri={item?.URL_IMAGEM} />
           <Text style={styles.nome}>{item?.PRODUTO_NOME}</Text>
 
           {item?.ACRESCIMOS &&

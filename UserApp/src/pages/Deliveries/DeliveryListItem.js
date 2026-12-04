@@ -2,8 +2,9 @@
  * DeliveryListItem.js
  */
 
-import { View, Text, Image, StyleSheet, TouchableOpacity } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
 import { isDevelopment } from "../../config/apiAxios";
+import ProductImage from "../../components/ProductImage";
 
 export default function DeliveryListItem({ item, selectItem }) {
   const produto = item;
@@ -27,11 +28,9 @@ export default function DeliveryListItem({ item, selectItem }) {
           R$ {(produto?.VR_UNITARIO > 0) ? parseFloat(produto?.VR_UNITARIO).toFixed(2) : "0,00"}
         </Text>
       </View>
-      <Image
+      <ProductImage
         style={styles.image}
-        source={{
-          uri: (produto?.URL_IMAGEM === "" ? "https://via.placeholder.com/500x500" : produto.URL_IMAGEM)
-        }}
+        uri={produto?.URL_IMAGEM}
       />
     </TouchableOpacity>
   );

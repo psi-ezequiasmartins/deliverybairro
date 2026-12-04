@@ -8,6 +8,7 @@ import { ScrollView } from "react-native-virtualized-view";
 import { Card, ListItem, Divider } from 'react-native-elements';
 import { differenceInDays, parse, isToday } from 'date-fns';
 import { useNavigation } from "@react-navigation/native";
+import ProductImage from '../../components/ProductImage';
 
 export default function OrderDetails({ pedido }) {
   const navigation = useNavigation();
@@ -105,8 +106,8 @@ export default function OrderDetails({ pedido }) {
             renderItem={({ item }) => (
               <Card>
                 <ListItem>
-                  <Image
-                    source={{ uri: item?.URL_IMAGEM }}
+                  <ProductImage
+                    uri={item?.URL_IMAGEM}
                     style={{ width: 50, height: 50 }}
                   />
                   <ListItem.Content>

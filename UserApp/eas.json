@@ -22,7 +22,8 @@
         "BASE_URL": "https://srv.deliverybairro.com",
         "GOOGLE_MAPS_API_KEY": "AIzaSyC6YSUb6L47sKu1ykiKFSsfdTfJNmhlgx4",
         "EXPO_PUBLIC_SENTRY_ENVIRONMENT": "preview",
-        "SENTRY_ENVIRONMENT": "preview"
+        "SENTRY_ENVIRONMENT": "preview",
+        "ANDROID_MINIFY_RELEASE": "false"
       }
     },
     "production": {

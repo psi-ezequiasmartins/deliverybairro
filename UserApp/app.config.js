@@ -21,9 +21,19 @@ module.exports = ({ config }) => {
       },
     ]]
     : [];
+  const buildPropertiesPlugins = process.env.ANDROID_MINIFY_RELEASE === 'false'
+    ? [[
+      'expo-build-properties',
+      {
+        android: {
+          enableMinifyInReleaseBuilds: false,
+        },
+      },
+    ]]
+    : [];
 
   return {
     ...config,
-    plugins: [...(config.plugins || []), ...sentryPlugins],
+    plugins: [...(config.plugins || []), ...sentryPlugins, ...buildPropertiesPlugins],
   };
 };

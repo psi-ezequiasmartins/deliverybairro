@@ -2,9 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { Image } from 'react-native';
 import noImage from '../../assets/sem-imagem.jpg';
 import Logger from '../utils/logger';
+import { normalizeImageUrl } from '../utils/imageUrl';
 
 export default function ProductImage({ uri, ...imageProps }) {
-  const imageUri = typeof uri === 'string' ? uri.trim() : '';
+  const imageUri = normalizeImageUrl(uri);
   const [failedUri, setFailedUri] = useState('');
 
   useEffect(() => {

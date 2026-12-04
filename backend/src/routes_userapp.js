@@ -37,7 +37,14 @@ router.use((req, res, next) => {
 router.post('/user-app/upload/profile-image', uploadImage, async (req, res) => {
   const userId = req.auth?.id;
   if (!userId) return res.sendStatus(401);
-  return res.status(201).json({ url: getImageUrl(req) });
+  const url = getImageUrl(req);
+  try {
+    await db.query('UPDATE usuarios SET URL_IMAGEM = ? WHERE USER_ID = ?', [url, userId]);
+    return res.status(201).json({ url });
+  } catch (error) {
+    console.error('Erro ao salvar imagem do perfil:', error);
+    return res.status(500).json({ error: 'PROFILE_IMAGE_SAVE_FAILED' });
+  }
 });
 
 router.get('/user-app/listar/categorias', async (req, res) => {

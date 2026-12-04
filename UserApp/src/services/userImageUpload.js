@@ -29,7 +29,7 @@ class UserImageUploadService {
     }
   }
 
-  static async updateUserPhoto(newImageUri, currentImageUrl, userId) {
+  static async updateUserPhoto(newImageUri, userId) {
     return this.uploadUserPhoto(newImageUri, userId);
   }
 }

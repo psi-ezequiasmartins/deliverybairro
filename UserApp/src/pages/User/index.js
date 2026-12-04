@@ -18,6 +18,7 @@ import CameraModal from '../../components/Camera/CameraModal';
 import Logger from '../../utils/logger';
 import UserImageUploadService from '../../services/userImageUpload';
 import ImageUploadStatus from '../../components/ImageUploadStatus';
+import { normalizeImageUrl } from '../../utils/imageUrl';
 
 import Header from '../../components/Header';
 import noImage from '../../../assets/noImage.png';
@@ -95,7 +96,8 @@ export default function Perfil() {
       }
 
       // URLs válidas (http/https)
-      const isValid = url.startsWith('http://') || url.startsWith('https://');
+      const normalizedUrl = normalizeImageUrl(url);
+      const isValid = normalizedUrl.startsWith('https://');
       Logger.info('Perfil', 'Validação de URL', { url, isValid });
       return isValid;
     } catch (error) {
@@ -222,7 +224,7 @@ export default function Perfil() {
       Logger.info('Perfil', 'Iniciando atualização do usuário');
 
       // Prepara dados para envio
-      const finalUrlImagem = isValidImageUrl(url_imagem) ? url_imagem : '';
+      const finalUrlImagem = isValidImageUrl(url_imagem) ? normalizeImageUrl(url_imagem) : '';
 
       const json = {
         NOME: nome,
@@ -290,7 +292,7 @@ export default function Perfil() {
                 source={
                   // Prioridade: 1) foto recém capturada, 2) URL válida, 3) noImage
                   photo ? { uri: photo } :
-                    isValidImageUrl(url_imagem) ? { uri: url_imagem } : noImage
+                    isValidImageUrl(url_imagem) ? { uri: normalizeImageUrl(url_imagem) } : noImage
                 }
                 style={styles.avatarImage}
                 onError={(error) => {

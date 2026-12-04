@@ -35,7 +35,7 @@ function Mobile() {
                 {t('mobile.download_button')}
                 <i className="fa fa-android" aria-hidden="true"></i>
                 <br />
-                Build v3.4 (041220261815)
+                Build 3.2.4 (041220261815)
               </a>
               <p className="text-white">{t('mobile.ios_note')}</p>
             </div>

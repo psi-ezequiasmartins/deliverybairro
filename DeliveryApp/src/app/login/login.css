@@ -14,9 +14,30 @@
   margin: 20px;
 }
 
-.form-login input[type="password"] {
+.form-login .password-input {
   margin-top: 10px;
   margin-bottom: 10px;
+  padding-right: 45px;
+}
+
+.password-visibility-button {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border: 0;
+  background: transparent;
+  color: #555;
+  cursor: pointer;
+}
+
+.password-visibility-button:focus-visible {
+  outline: 2px solid #0d6efd;
+  border-radius: 4px;
 }
 
 .form-links a {

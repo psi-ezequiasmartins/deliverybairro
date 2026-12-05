@@ -8,6 +8,7 @@ import { View, Text, TextInput, Image, TouchableOpacity, ActivityIndicator, Keyb
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
+import { Ionicons } from '@expo/vector-icons';
 import { AuthContext } from '../../contexts/AuthContext';
 import { useTranslateContext } from '../../contexts/TranslateContext';
 
@@ -19,6 +20,7 @@ export default function SignIn() {
   const navigation = useNavigation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
 
   const { signIn, loading } = useContext(AuthContext);
   const languages = getLanguageOptions();
@@ -63,19 +65,29 @@ export default function SignIn() {
 
           <View style={styles.areaInput}>
             <Text style={{ marginBottom: 10 }}>{t('auth.password')}:</Text>
-            <TextInput
-              value={password}
-              onChangeText={(input) => setPassword(input)}
-              placeholder={t('auth.password')}
-              placeholderTextColor="#999"
-              autoCapitalize='none'
-              autoCorrect={false}
-              secureTextEntry={true}
-              keyboardType='default'
-              textContentType='password'
-              onSubmitEditing={() => handleLogin(email, password)}
-              style={styles.input}
-            />
+            <View style={styles.passwordInputContainer}>
+              <TextInput
+                value={password}
+                onChangeText={(input) => setPassword(input)}
+                placeholder={t('auth.password')}
+                placeholderTextColor="#999"
+                autoCapitalize='none'
+                autoCorrect={false}
+                secureTextEntry={!showPassword}
+                keyboardType='numeric'
+                textContentType='password'
+                onSubmitEditing={() => handleLogin(email, password)}
+                style={styles.passwordInput}
+              />
+              <TouchableOpacity
+                style={styles.passwordVisibilityButton}
+                onPress={() => setShowPassword((visible) => !visible)}
+                accessibilityRole="button"
+                accessibilityLabel={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
+              >
+                <Ionicons name={showPassword ? 'eye-off' : 'eye'} size={22} color="#555" />
+              </TouchableOpacity>
+            </View>
           </View>
 
           <TouchableOpacity style={styles.btnSubmit} onPress={() => handleLogin(email, password)}>
@@ -173,6 +185,28 @@ const styles = StyleSheet.create({
     borderRadius: 7,
     fontSize: 17,
     color: "#000",
+  },
+  passwordInputContainer: {
+    width: "95%",
+    position: "relative",
+  },
+  passwordInput: {
+    height: 50,
+    backgroundColor: "#FFF",
+    padding: 10,
+    paddingRight: 45,
+    borderColor: "#8CB8D2",
+    borderWidth: 1,
+    borderRadius: 7,
+    fontSize: 17,
+    color: "#000",
+  },
+  passwordVisibilityButton: {
+    position: "absolute",
+    right: 12,
+    top: 0,
+    height: 50,
+    justifyContent: "center",
   },
   btnSubmit: {
     width: "95%",

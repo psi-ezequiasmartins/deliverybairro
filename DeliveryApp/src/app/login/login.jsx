@@ -4,6 +4,7 @@
 
 import React, { useState, useEffect, useContext } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import { AuthContext } from '../../context/AuthContext';
 import { useTranslation } from 'react-i18next';
 import api from "../../config/apiAxios";
@@ -15,6 +16,7 @@ export default function Login() {
   // const [delivery, setDelivery] = useState(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
   const ano = new Date().getFullYear();
 
@@ -63,8 +65,17 @@ export default function Login() {
           <label htmlFor="email">{t('app.login.email')}</label>
         </div>
         <div className="form-floating mt-2">
-          <input onChange={(e) => setPassword(e.target.value)} type="password" className="form-control" id="password" placeholder={t('app.login.password')} />
+          <input onChange={(e) => setPassword(e.target.value)} type={showPassword ? 'text' : 'password'} className="form-control password-input" id="password" placeholder={t('app.login.password')} />
           <label htmlFor="password">{t('app.login.password')}</label>
+          <button
+            type="button"
+            className="password-visibility-button"
+            onClick={() => setShowPassword((visible) => !visible)}
+            aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
+            aria-pressed={showPassword}
+          >
+            {showPassword ? <FaEyeSlash /> : <FaEye />}
+          </button>
         </div>
         <button className="btn btn-lg btn-dark mt-2 w-100" type="submit" disabled={loading}>{t('app.login.signin')}</button>
         <div className="form-links">

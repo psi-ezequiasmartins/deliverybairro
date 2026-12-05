@@ -8,6 +8,7 @@ import {
   View,
   Text,
   TouchableOpacity,
+  ScrollView,
   StyleSheet,
   Linking,
   Alert
@@ -76,7 +77,11 @@ export default function NoDeliveriesInArea({ userLocation, categoryName }) {
   };
 
   return (
-    <View style={styles.container}>
+    <ScrollView
+      style={styles.scrollView}
+      contentContainerStyle={styles.container}
+      showsVerticalScrollIndicator={true}
+    >
       <View style={styles.iconContainer}>
         <FontAwesome name="map-marker" size={48} color="#FF6B35" />
         <MaterialIcons
@@ -165,22 +170,27 @@ export default function NoDeliveriesInArea({ userLocation, categoryName }) {
           🌟 Seja um embaixador do DeliveryBairro em sua região!
         </Text>
       </View>
-    </View>
+    </ScrollView>
   );
 } const styles = StyleSheet.create({
-  container: {
+  scrollView: {
     flex: 1,
+  },
+  container: {
+    flexGrow: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: 24,
+    paddingHorizontal: 16,
+    paddingTop: 12,
+    paddingBottom: 100,
     backgroundColor: '#f9fafb',
   },
   iconContainer: {
     position: 'relative',
     backgroundColor: '#FFF3E8',
-    padding: 24,
+    padding: 18,
     borderRadius: 60,
-    marginBottom: 24,
+    marginBottom: 14,
     elevation: 3,
     shadowColor: '#000',
     shadowOffset: {
@@ -199,23 +209,23 @@ export default function NoDeliveriesInArea({ userLocation, categoryName }) {
     padding: 3,
   },
   title: {
-    fontSize: 22,
+    fontSize: 20,
     fontWeight: 'bold',
     color: '#1f2937',
     textAlign: 'center',
-    marginBottom: 16,
-    lineHeight: 28,
+    marginBottom: 12,
+    lineHeight: 25,
   },
   categoryHighlight: {
     color: '#FF6B35',
     fontWeight: '800',
   },
   description: {
-    fontSize: 16,
+    fontSize: 15,
     color: '#4b5563',
     textAlign: 'center',
-    lineHeight: 24,
-    marginBottom: 20,
+    lineHeight: 21,
+    marginBottom: 14,
     paddingHorizontal: 8,
   },
   boldText: {
@@ -277,9 +287,9 @@ export default function NoDeliveriesInArea({ userLocation, categoryName }) {
   expandButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 12,
+    paddingVertical: 10,
     paddingHorizontal: 16,
-    marginBottom: 24,
+    marginBottom: 16,
     backgroundColor: '#FFF3E8',
     borderRadius: 20,
     borderWidth: 1,
@@ -293,16 +303,16 @@ export default function NoDeliveriesInArea({ userLocation, categoryName }) {
   },
   actionButtons: {
     width: '100%',
-    marginBottom: 20,
+    marginBottom: 8,
   },
   button: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 14,
+    paddingVertical: 12,
     paddingHorizontal: 20,
     borderRadius: 12,
-    marginBottom: 12,
+    marginBottom: 10,
     elevation: 2,
     shadowColor: '#000',
     shadowOffset: {
@@ -335,7 +345,7 @@ export default function NoDeliveriesInArea({ userLocation, categoryName }) {
   footerContainer: {
     backgroundColor: '#FFF0E6',
     paddingHorizontal: 20,
-    paddingVertical: 12,
+    paddingVertical: 10,
     borderRadius: 12,
     borderWidth: 1,
     borderColor: '#FED7B1',

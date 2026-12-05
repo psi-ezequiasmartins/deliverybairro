@@ -1,6 +1,6 @@
 {
   "name": "userapp",
-  "version": "3.0.1",
+  "version": "3.2.5",
   "private": true,
   "main": "index.js",
   "license": "0BSD",

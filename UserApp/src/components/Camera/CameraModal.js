@@ -3,7 +3,7 @@
  */
 
 import React, { useState } from 'react';
-import { Modal, View, TouchableOpacity, Text, StyleSheet, Image } from 'react-native';
+import { Modal, View, TouchableOpacity, Text, StyleSheet, Image, Alert } from 'react-native';
 import { MaterialIcons, Feather } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
 
@@ -11,30 +11,50 @@ export default function CameraModal({ visible, onClose, onCapture }) {
   const [preview, setPreview] = useState(null);
 
   async function pickFromGallery() {
-    const res = await ImagePicker.requestMediaLibraryPermissionsAsync();
-    if (res.status !== 'granted') return;
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ImagePicker.MediaType.Images,
-      quality: 0.8
-    });
-    if (!result.canceled) {
-      const uri = result.assets[0].uri;
-      setPreview(uri);
-      onCapture?.(uri);
+    try {
+      const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+      if (!permission.granted) {
+        Alert.alert('Permissão necessária', 'Permita o acesso às fotos para escolher uma imagem.');
+        return;
+      }
+
+      const result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ['images'],
+        quality: 0.8
+      });
+      if (!result.canceled) {
+        const uri = result.assets?.[0]?.uri;
+        if (!uri) throw new Error('A galeria não retornou uma imagem válida.');
+        setPreview(uri);
+        onCapture?.(uri);
+      }
+    } catch (error) {
+      console.error('Erro ao abrir a galeria:', error);
+      Alert.alert('Erro', `Não foi possível abrir a galeria: ${error.message}`);
     }
   }
 
   async function takePhoto() {
-    const res = await ImagePicker.requestCameraPermissionsAsync();
-    if (res.status !== 'granted') return;
-    const result = await ImagePicker.launchCameraAsync({
-      quality: 0.8,
-      cameraType: 'front'
-    });
-    if (!result.canceled) {
-      const uri = result.assets[0].uri;
-      setPreview(uri);
-      onCapture?.(uri);
+    try {
+      const permission = await ImagePicker.requestCameraPermissionsAsync();
+      if (!permission.granted) {
+        Alert.alert('Permissão necessária', 'Permita o acesso à câmera para tirar uma foto.');
+        return;
+      }
+
+      const result = await ImagePicker.launchCameraAsync({
+        quality: 0.8,
+        cameraType: 'front'
+      });
+      if (!result.canceled) {
+        const uri = result.assets?.[0]?.uri;
+        if (!uri) throw new Error('A câmera não retornou uma imagem válida.');
+        setPreview(uri);
+        onCapture?.(uri);
+      }
+    } catch (error) {
+      console.error('Erro ao abrir a câmera:', error);
+      Alert.alert('Erro', `Não foi possível abrir a câmera: ${error.message}`);
     }
   }
 

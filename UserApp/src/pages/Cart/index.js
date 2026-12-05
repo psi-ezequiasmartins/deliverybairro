@@ -238,10 +238,7 @@ export default function Cesta() {
         await AsyncStorage.removeItem('vEnderecoEntrega');
         await CleanBasket();
         Alert.alert('Sucesso', `Pedido enviado com sucesso!\nNúmero do Pedido: #${response.PEDIDO_ID}`);
-        navigation.navigate('OrdersTab', {
-          screen: 'OrdersTab',
-          params: { orderId: response.PEDIDO_ID }
-        });
+        navigation.navigate('OrdersTab', { screen: 'OrdersList' });
       } else {
         Alert.alert('Erro', 'Não foi possível criar o pedido');
       }

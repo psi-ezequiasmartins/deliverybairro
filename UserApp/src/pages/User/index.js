@@ -172,10 +172,12 @@ export default function Perfil() {
       });
 
       Alert.alert('Sucesso!', 'Foto enviada e salva com sucesso!');
+      return newImageUrl;
 
     } catch (error) {
       Logger.error('Perfil', 'Erro no upload da foto', { error: error.message });
       Alert.alert('Erro', `Falha no upload da foto: ${error.message}`);
+      return null;
     } finally {
       setUploadingPhoto(false);
     }
@@ -183,6 +185,7 @@ export default function Perfil() {
     try {
       setLoading(true);
       Logger.info('Perfil', 'Iniciando salvamento de dados');
+      let imageUrlToSave = url_imagem;
 
       // Se há uma foto local pendente, pergunta se quer fazer upload
       if (photo && !uploadingPhoto) {
@@ -198,11 +201,14 @@ export default function Perfil() {
         });
 
         if (shouldUpload) {
-          await uploadCapturedPhoto(photo);
+          const uploadedUrl = await uploadCapturedPhoto(photo);
+          if (!uploadedUrl) return;
+          imageUrlToSave = uploadedUrl;
         }
       }
 
-      await updateUser();
+      const saved = await updateUser(imageUrlToSave);
+      if (!saved) return;
 
       if (user && user.USER_ID) {
         Logger.info('Perfil', 'Redirecionando para tela principal após salvamento');
@@ -219,12 +225,12 @@ export default function Perfil() {
     }
   }
 
-  async function updateUser() {
+  async function updateUser(imageUrl = url_imagem) {
     try {
       Logger.info('Perfil', 'Iniciando atualização do usuário');
 
       // Prepara dados para envio
-      const finalUrlImagem = isValidImageUrl(url_imagem) ? normalizeImageUrl(url_imagem) : '';
+      const finalUrlImagem = isValidImageUrl(imageUrl) ? normalizeImageUrl(imageUrl) : '';
 
       const json = {
         NOME: nome,
@@ -263,6 +269,7 @@ export default function Perfil() {
 
       Logger.success('Perfil', 'Atualização completa realizada com sucesso');
       Alert.alert('Dados atualizados com sucesso!');
+      return true;
 
     } catch (error) {
       Logger.error('Perfil', 'Erro ao atualizar usuário', {
@@ -271,6 +278,7 @@ export default function Perfil() {
         status: error.response?.status
       });
       Alert.alert('Erro', 'Não foi possível atualizar os dados: ' + error.message);
+      return false;
     }
   }
 

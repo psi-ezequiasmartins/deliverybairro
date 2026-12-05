@@ -3,7 +3,8 @@
 * deliverybairro.com - Página de pedidos com i18n
 */
 
-import React, { useState, useEffect, useContext, useRef } from "react";
+import React, { useState, useEffect, useContext, useRef, useCallback } from "react";
+import { useFocusEffect } from '@react-navigation/native';
 import socket from '../../services/socket';
 import { joinRoom, leaveRoom } from '../../services/socketRoomManager';
 import { View, Text, FlatList, TouchableOpacity, StyleSheet, SafeAreaView } from "react-native";
@@ -26,19 +27,30 @@ export default function Pedidos() {
   const listRef = useRef(null);
   const id = user?.USER_ID;
 
-  async function loadPedidos() {
-    try {
-      const response = await api.get(`/user-app/listar/pedidos/usuario/${id}`);
-      setPedidos(response.data);
-    } catch (error) {
-      console.error('Erro ao carregar pedidos:', error);
-    }
-  }
+  useFocusEffect(
+    useCallback(() => {
+      if (!id) return undefined;
 
+      let isFocused = true;
+
+      async function loadPedidos() {
+        try {
+          const response = await api.get(`/user-app/listar/pedidos/usuario/${id}`);
+          if (isFocused) setPedidos(response.data);
+        } catch (error) {
+          console.error('Erro ao carregar pedidos:', error);
+        }
+      }
+
+      loadPedidos();
+
+      return () => {
+        isFocused = false;
+      };
+    }, [id])
+  );
 
   useEffect(() => {
-    loadPedidos();
-
     if (!id) {
       console.warn('⚠️ [Orders] USER_ID não disponível, não é possível entrar na sala');
       return;

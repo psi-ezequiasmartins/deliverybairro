@@ -1,4 +1,4 @@
-# CourierApp - DelireryBairro
+# CourierApp - DeliveryBairro
 
 Aplicativo React Native + Expo para entregadores do DelireryBairro. Permite que entregadores gerenciem pedidos, naveguem até os destinos e façam entregas de forma eficiente.
 
@@ -6,7 +6,7 @@ Aplicativo React Native + Expo para entregadores do DelireryBairro. Permite que 
 
 ### Autenticação
 - Login/logout de entregadores
-- Cadastro de novos entregadores (aguarda aprovação)
+- Cadastro de novos entregadores
 - Recuperação de senha
 - Autenticação via backend e MySQL
 
@@ -65,7 +65,7 @@ cd CourierApp
 
 2. Instale as dependências:
 ```bash
-npm install
+yarn install
 ```
 
 3. Configure as variáveis de ambiente:
@@ -74,8 +74,10 @@ cp .env.example .env
 ```
 
 Edite o arquivo `.env` com suas configurações:
-- `BASE_URL`: URL do backend
-- `GOOGLE_MAPS_API_KEY`: Sua chave da API do Google Maps
+- `BASE_URL`: URL do backend.
+- `GOOGLE_MAPS_API_KEY`: chave com as APIs Maps SDK for Android e Directions API habilitadas.
+
+Restrinja a chave no Google Cloud às APIs e aplicativos necessários e não a versione. O mapa mostra a rota calculada quando a chave está configurada; Google Maps e Waze também podem ser abertos para navegação guiada.
 
 5. Inicie o projeto:
 ```bash
@@ -114,18 +116,26 @@ CourierApp/
 
 ## 🔧 Backend Integration
 
-O app está integrado com o backend via rotas específicas em `routes_courierapp.js`:
+O backend do CourierApp usa as mesmas tabelas do DeliveryApp e UserApp (`pedidos`, `usuarios`, `deliveries` e `couriers`). Antes de publicar o backend, aplique uma vez a migration `backend/migrations/20261210_courier_delivery_tracking.sql` no banco configurado. Ela adiciona a atribuição do entregador, os estados da coleta/entrega e a última localização do pedido.
+
+O ciclo de entrega considera pedidos `PRONTO_PARA_RETIRADA`, registra a retirada como `SAIU_PARA_ENTREGA` e conclui como `ENTREGUE`. O status detalhado do entregador fica em `COURIER_STATUS`, sem substituir os estados existentes do DeliveryApp.
+
+Principais endpoints autenticados em `backend/src/routes_courierapp.js`:
 
 ### Endpoints Principais:
 - `POST /api/courier/authenticate` - Autenticação
 - `POST /api/courier/register` - Cadastro
-- `GET /api/courier/orders/available` - Pedidos disponíveis
-- `GET /api/courier/orders/accepted` - Pedidos aceitos
-- `POST /api/courier/orders/:id/accept` - Aceitar pedido
-- `PUT /api/courier/orders/:id/pickup/start` - Iniciar coleta
+- `GET /api/courier/orders/available` - Pedidos prontos para retirada
+- `GET /api/courier/orders/accepted` - Pedidos atribuídos ao entregador
+- `POST /api/courier/orders/:id/accept` - Aceitar pedido atomicamente
+- `PUT /api/courier/orders/:id/pickup/start` - Iniciar deslocamento para coleta
 - `PUT /api/courier/orders/:id/pickup/confirm` - Confirmar coleta
-- `PUT /api/courier/orders/:id/delivery/complete` - Finalizar entrega
-- `PUT /api/courier/orders/:id/location` - Atualizar localização
+- `PUT /api/courier/orders/:id/delivery/start` - Iniciar navegação para entrega
+- `PUT /api/courier/orders/:id/delivery/complete` - Confirmar entrega
+- `PUT /api/courier/orders/:id/location` - Registrar localização durante a rota
+- `GET /api/orders/:id/tracking` - Dados de rastreamento para o cliente ou entregador autorizado
+
+O CourierApp envia localização enquanto a tela de navegação está aberta e em primeiro plano. O UserApp atualiza o mapa a cada 10 segundos e consulta o backend, que valida a propriedade do pedido antes de retornar a posição.
 
 ## 🗺️ Google Maps
 
@@ -140,21 +150,13 @@ Para usar a funcionalidade de navegação:
 
 ## 📱 Build e Deploy
 
-### Android
-```bash
-expo build:android
-```
-
-### iOS
-```bash
-expo build:ios
-```
-
-### EAS Build (recomendado)
+### EAS Build
 ```bash
 eas build --platform android
 eas build --platform ios
 ```
+
+Para os mapas nativos em uma build de produção, configure `GOOGLE_MAPS_API_KEY` no ambiente de build do EAS.
 
 ## 🐛 Debug e Logs
 

@@ -1,559 +1,301 @@
-/**
-* src/pages/Orders/OrderLiveUpdates.js
-* Atualização em tempo real com área de cobertura e rastreamento
-*/
-
-import React, { useState, useEffect, useRef } from "react";
-import MapView, { Marker, Circle, Polyline } from "react-native-maps";
-import { View, Text, StyleSheet, ActivityIndicator, SafeAreaView, TouchableOpacity, Alert } from "react-native";
-import { Fontisto, AntDesign, MaterialIcons } from "@expo/vector-icons";
-import { getCoordinatesFromAddress } from "../../components/gps/useGeolocation";
+import React, { useEffect, useRef, useState } from 'react';
+import MapView, { Marker, Polyline } from 'react-native-maps';
 import {
-  calculateDistance,
-  DELIVERY_RADIUS_KM
-} from "../../utils/geolocation";
+  ActivityIndicator,
+  SafeAreaView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View
+} from 'react-native';
+import { FontAwesome5, MaterialIcons } from '@expo/vector-icons';
+import api, { isDevelopment } from '../../config/apiAxios';
+import socket from '../../services/socket';
+import { joinRoom, leaveRoom } from '../../services/socketRoomManager';
+import { calculateDistance } from '../../utils/geolocation';
 
-import api, { isDevelopment } from "../../config/apiAxios";
-import socket from "../../services/socket";
-import { joinRoom, leaveRoom } from "../../services/socketRoomManager";
+const INITIAL_REGION = {
+  latitude: -19.82277,
+  longitude: -43.98033,
+  latitudeDelta: 0.02,
+  longitudeDelta: 0.02
+};
+
+function coordinates(latitude, longitude) {
+  if (latitude === null || latitude === undefined || latitude === '' ||
+      longitude === null || longitude === undefined || longitude === '') return null;
+  const parsedLatitude = Number(latitude);
+  const parsedLongitude = Number(longitude);
+  if (!Number.isFinite(parsedLatitude) || !Number.isFinite(parsedLongitude)) return null;
+  if (parsedLatitude < -90 || parsedLatitude > 90 ||
+      parsedLongitude < -180 || parsedLongitude > 180) return null;
+  return { latitude: parsedLatitude, longitude: parsedLongitude };
+}
 
 export default function OrderLiveUpdates({ pedido }) {
-  const [courier, setCourier] = useState(null);
-  const [delivery_coords, setDeliveryCoords] = useState(null);
-  const [courier_coords, setCourierCoords] = useState(null);
-  const [route_coords, setRouteCoords] = useState([]);
-  const [showCoverageArea, setShowCoverageArea] = useState(true);
-  const [orderStatus, setOrderStatus] = useState(pedido?.STATUS || 'pending');
-  const [estimatedTime, setEstimatedTime] = useState('Calculando...');
+  const [pickupCoords, setPickupCoords] = useState(null);
+  const [deliveryCoords, setDeliveryCoords] = useState(
+    coordinates(pedido?.LATITUDE, pedido?.LONGITUDE)
+  );
+  const [courierCoords, setCourierCoords] = useState(null);
+  const [courierStatus, setCourierStatus] = useState(pedido?.COURIER_STATUS || null);
+  const [orderStatus, setOrderStatus] = useState(pedido?.STATUS || null);
   const [distance, setDistance] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
-
+  const [loading, setLoading] = useState(true);
+  const [trackingError, setTrackingError] = useState('');
   const mapRef = useRef(null);
-  const locationUpdateInterval = useRef(null);
+  const mounted = useRef(false);
 
-  const courierId = pedido?.COURIER_ID || 200001;
+  const orderId = pedido?.PEDIDO_ID;
+  const routeTarget = ['accepted', 'picking_up'].includes(courierStatus)
+    ? pickupCoords
+    : deliveryCoords;
+
+  async function loadTracking() {
+    try {
+      const { data } = await api.get(`/api/orders/${orderId}/tracking`);
+      if (!mounted.current) return;
+      const pickup = coordinates(data.pickupLatitude, data.pickupLongitude);
+      const delivery = coordinates(data.deliveryLatitude, data.deliveryLongitude);
+      const courier = coordinates(data.latitude, data.longitude);
+
+      setPickupCoords(pickup);
+      if (delivery) setDeliveryCoords(delivery);
+      setCourierCoords(data.courierId && courier ? courier : null);
+      setCourierStatus(data.courierStatus || null);
+      setOrderStatus(data.status || null);
+      setTrackingError('');
+
+      const target = ['accepted', 'picking_up'].includes(data.courierStatus)
+        ? pickup
+        : delivery;
+      if (courier && target) {
+        const distanceKm = calculateDistance(
+          courier.latitude,
+          courier.longitude,
+          target.latitude,
+          target.longitude
+        );
+        setDistance(distanceKm.toFixed(1));
+      } else {
+        setDistance(null);
+      }
+
+      const points = [courier, pickup, delivery].filter(Boolean);
+      if (points.length && mapRef.current) {
+        mapRef.current.fitToCoordinates(points, {
+          edgePadding: { top: 60, right: 60, bottom: 60, left: 60 },
+          animated: true
+        });
+      }
+    } catch (error) {
+      if (!mounted.current) return;
+      setTrackingError('Não foi possível atualizar o rastreamento agora.');
+      if (isDevelopment) console.error('Erro ao carregar rastreamento:', error.message);
+    } finally {
+      if (mounted.current) setLoading(false);
+    }
+  }
 
   useEffect(() => {
-    // Configuração inicial
-    setCourier(courierId);
-    loadInitialData();
-
-    if (!pedido?.PEDIDO_ID) {
-      console.warn('⚠️ [OrderLiveUpdates] PEDIDO_ID não disponível');
-      return;
+    mounted.current = true;
+    if (!orderId) {
+      setLoading(false);
+      setTrackingError('Pedido não disponível para rastreamento.');
+      return () => {
+        mounted.current = false;
+      };
     }
 
-    // Log do estado do socket
-    console.log('🔌 [WebSocket] Estado da conexão:', {
-      connected: socket.connected,
-      pedidoId: pedido?.PEDIDO_ID,
-      status: pedido?.STATUS
-    });
+    const room = `order_${orderId}`;
+    if (!socket.connected) socket.connect();
+    joinRoom(room, true);
 
-    // Garante conexão ao WebSocket
-    if (!socket.connected) {
-      console.log('🔌 [OrderLiveUpdates] Socket não conectado, conectando...');
-      socket.connect();
-    }
-
-    // Entra na sala específica deste pedido
-    const orderRoom = `order_${pedido.PEDIDO_ID}`;
-    joinRoom(orderRoom, true); // true = aguarda conexão se necessário
-
-    // Inicia atualização em tempo real se há pedido em andamento
-    if (pedido?.STATUS && ['accepted', 'picking_up', 'in_delivery'].includes(pedido.STATUS)) {
-      startLocationTracking();
-    }
-
-    // Listener websocket para atualização de status
-    const handleOrderUpdate = (data) => {
-      console.log('📡 [WebSocket] Atualização de pedido recebida:', data);
-      console.log('📋 [WebSocket] Comparando orderId:', { recebido: data.orderId, esperado: pedido?.PEDIDO_ID });
-
-      if (data.orderId === pedido?.PEDIDO_ID) {
-        setOrderStatus(data.status);
-        console.log('✅ Status atualizado via WebSocket:', data.status);
-
-        // Reinicia tracking se necessário
-        if (['accepted', 'picking_up', 'in_delivery'].includes(data.status)) {
-          startLocationTracking();
-        } else {
-          stopLocationTracking();
-        }
-      } else {
-        console.log('⚠️ [WebSocket] OrderId não corresponde, ignorando atualização');
-      }
+    const refreshFromOrderEvent = (event) => {
+      if (Number(event?.orderId) !== Number(orderId)) return;
+      if (event.status) setOrderStatus(event.status);
+      if (event.courierStatus) setCourierStatus(event.courierStatus);
+      loadTracking();
     };
 
-    socket.on('orderStatusUpdated', handleOrderUpdate);
-    console.log('👂 [WebSocket] Listener registrado para orderStatusUpdated');
+    loadTracking();
+    const interval = setInterval(loadTracking, 10000);
+    socket.on('orderStatusUpdated', refreshFromOrderEvent);
 
     return () => {
-      socket.off('orderStatusUpdated', handleOrderUpdate);
-      console.log('🔇 [WebSocket] Listener removido');
-
-      // Sai da sala ao desmontar componente
-      leaveRoom(orderRoom);
-
-      if (locationUpdateInterval.current) {
-        clearInterval(locationUpdateInterval.current);
-      }
+      mounted.current = false;
+      clearInterval(interval);
+      socket.off('orderStatusUpdated', refreshFromOrderEvent);
+      leaveRoom(room);
     };
-  }, [pedido?.PEDIDO_ID]); useEffect(() => {
-    if (pedido?.STATUS !== orderStatus) {
-      setOrderStatus(pedido.STATUS);
+  }, [orderId]);
 
-      // Reinicia tracking se necessário
-      if (['accepted', 'picking_up', 'in_delivery'].includes(pedido.STATUS)) {
-        startLocationTracking();
-      } else {
-        stopLocationTracking();
-      }
-    }
-  }, [pedido?.STATUS]);
-
-  const loadInitialData = async () => {
-    try {
-      setIsLoading(true);
-
-      // Coordenadas do delivery
-      if (pedido?.DELIVERY_ENDERECO) {
-        const coords = await getCoordinatesFromAddress(pedido.DELIVERY_ENDERECO);
-        if (coords?.latitude && coords?.longitude) {
-          setDeliveryCoords(coords);
-        }
-      }
-
-      // Localização inicial do entregador (mock para demonstração)
-      const initialCourierCoords = {
-        latitude: -19.82628,
-        longitude: -43.98033,
-      };
-      setCourierCoords(initialCourierCoords);
-
-      // Calcula distância inicial se temos ambas as coordenadas
-      if (delivery_coords && initialCourierCoords) {
-        const dist = calculateDistance(
-          initialCourierCoords.latitude,
-          initialCourierCoords.longitude,
-          delivery_coords.latitude,
-          delivery_coords.longitude
-        );
-        setDistance(dist.toFixed(1));
-      }
-
-    } catch (error) {
-      console.error('Erro ao carregar dados iniciais:', error);
-    } finally {
-      setIsLoading(false);
+  const fitMap = () => {
+    const points = [courierCoords, pickupCoords, deliveryCoords].filter(Boolean);
+    if (points.length > 0) {
+      mapRef.current?.fitToCoordinates(points, {
+        edgePadding: { top: 60, right: 60, bottom: 60, left: 60 },
+        animated: true
+      });
     }
   };
 
-  const startLocationTracking = () => {
-    if (locationUpdateInterval.current) {
-      clearInterval(locationUpdateInterval.current);
-    }
-
-    // Atualiza localização a cada 10 segundos
-    locationUpdateInterval.current = setInterval(() => {
-      updateCourierLocation();
-    }, 10000);
+  const centerOnCourier = () => {
+    if (!courierCoords) return;
+    mapRef.current?.animateToRegion({
+      ...courierCoords,
+      latitudeDelta: 0.01,
+      longitudeDelta: 0.01
+    }, 500);
   };
 
-  const stopLocationTracking = () => {
-    if (locationUpdateInterval.current) {
-      clearInterval(locationUpdateInterval.current);
-      locationUpdateInterval.current = null;
-    }
-  };
+  const statusText = {
+    accepted: 'Entregador designado',
+    picking_up: 'Entregador a caminho da retirada',
+    in_delivery: 'Pedido a caminho',
+    delivered: 'Pedido entregue',
+    PRONTO_PARA_RETIRADA: 'Aguardando retirada',
+    SAIU_PARA_ENTREGA: 'Pedido a caminho',
+    ENTREGUE: 'Pedido entregue',
+    FINALIZADO: 'Pedido finalizado'
+  }[courierStatus] || {
+    PRONTO_PARA_RETIRADA: 'Aguardando retirada',
+    SAIU_PARA_ENTREGA: 'Pedido a caminho',
+    ENTREGUE: 'Pedido entregue',
+    FINALIZADO: 'Pedido finalizado'
+  }[orderStatus] || 'Aguardando atualização do pedido';
 
-  const updateCourierLocation = async () => {
-    try {
-      if (!pedido?.ORDER_ID || !pedido?.COURIER_ID) return;
-
-      // Busca localização atualizada do entregador
-      const response = await api.get(`/api/orders/${pedido.ORDER_ID}/tracking`);
-
-      if (response.data?.latitude && response.data?.longitude) {
-        const newCourierCoords = {
-          latitude: response.data.latitude,
-          longitude: response.data.longitude,
-        };
-
-        setCourierCoords(newCourierCoords);
-
-        // Atualiza distância
-        if (delivery_coords) {
-          const dist = calculateDistance(
-            newCourierCoords.latitude,
-            newCourierCoords.longitude,
-            delivery_coords.latitude,
-            delivery_coords.longitude
-          );
-          setDistance(dist.toFixed(1));
-
-          // Estima tempo (assumindo velocidade média de 30km/h)
-          const estimatedMinutes = Math.round((dist / 30) * 60);
-          setEstimatedTime(`${estimatedMinutes} min`);
-        }
-
-        // Atualiza rota se há coordenadas de pickup e delivery
-        updateRoute(newCourierCoords);
-      }
-    } catch (error) {
-      console.error('Erro ao atualizar localização do entregador:', error);
-    }
-  };
-
-  const updateRoute = (courierCoords) => {
-    if (!courierCoords || !delivery_coords) return;
-
-    // Rota simples - em produção, usar Google Directions API
-    const route = [
-      courierCoords,
-      delivery_coords
-    ];
-
-    setRouteCoords(route);
-  };
-
-  const centerMapOnCourier = () => {
-    if (courier_coords && mapRef.current) {
-      mapRef.current.animateToRegion({
-        latitude: courier_coords.latitude,
-        longitude: courier_coords.longitude,
-        latitudeDelta: 0.01,
-        longitudeDelta: 0.01,
-      }, 1000);
-    }
-  };
-
-  const fitMarkersToMap = () => {
-    if (mapRef.current && courier_coords && delivery_coords) {
-      mapRef.current.fitToCoordinates(
-        [courier_coords, delivery_coords],
-        {
-          edgePadding: { top: 50, right: 50, bottom: 50, left: 50 },
-          animated: true,
-        }
-      );
-    }
-  };
-
-  const toggleCoverageArea = () => {
-    setShowCoverageArea(!showCoverageArea);
-  };
-
-  const getStatusInfo = () => {
-    switch (orderStatus) {
-      case 'accepted':
-        return { text: 'Pedido Aceito', color: '#3B82F6', icon: 'check-circle' };
-      case 'picking_up':
-        return { text: 'Coletando Pedido', color: '#F59E0B', icon: 'clock-o' };
-      case 'in_delivery':
-        return { text: 'Em Entrega', color: '#FF6B35', icon: 'truck' };
-      case 'delivered':
-        return { text: 'Entregue', color: '#22C55E', icon: 'check' };
-      default:
-        return { text: 'Preparando', color: '#6B7280', icon: 'clock-o' };
-    }
-  };
-
-  // Calcula região do mapa baseada nos pontos disponíveis
-  const getInitialRegion = () => {
-    if (pedido?.LATITUDE && pedido?.LONGITUDE) {
-      return {
-        latitude: parseFloat(pedido.LATITUDE),
-        longitude: parseFloat(pedido.LONGITUDE),
-        latitudeDelta: 0.02,
-        longitudeDelta: 0.02
-      };
-    } else if (delivery_coords?.latitude && delivery_coords?.longitude) {
-      return {
-        latitude: delivery_coords.latitude,
-        longitude: delivery_coords.longitude,
-        latitudeDelta: 0.02,
-        longitudeDelta: 0.02
-      };
-    } else {
-      // Fallback para Belo Horizonte
-      return {
-        latitude: -19.82277,
-        longitude: -43.98033,
-        latitudeDelta: 0.02,
-        longitudeDelta: 0.02
-      };
-    }
-  };
-
-  const statusInfo = getStatusInfo();
-
-  if (isLoading) {
+  if (loading) {
     return (
-      <SafeAreaView style={styles.loadingContainer}>
+      <SafeAreaView style={styles.center}>
         <ActivityIndicator size="large" color="#FF6B35" />
-        <Text style={styles.loadingText}>Carregando rastreamento...</Text>
+        <Text style={styles.message}>Carregando rastreamento...</Text>
       </SafeAreaView>
     );
   }
 
   return (
-    <SafeAreaView style={{ flex: 1 }}>
-      <View style={{ flex: 1 }}>
-        {/* Header com status */}
-        <View style={styles.statusHeader}>
-          <View style={styles.statusInfo}>
-            <MaterialIcons name={statusInfo.icon} size={20} color={statusInfo.color} />
-            <Text style={[styles.statusText, { color: statusInfo.color }]}>
-              {statusInfo.text}
-            </Text>
-          </View>
-          {distance && (
-            <View style={styles.distanceInfo}>
-              <Text style={styles.distanceText}>
-                {distance}km • {estimatedTime}
-              </Text>
-            </View>
-          )}
+    <SafeAreaView style={styles.container}>
+      <View style={styles.statusHeader}>
+        <View style={styles.statusInfo}>
+          <MaterialIcons
+            name={courierStatus === 'delivered' ? 'check-circle' : 'delivery-dining'}
+            size={22}
+            color={courierStatus === 'delivered' ? '#22C55E' : '#FF6B35'}
+          />
+          <Text style={styles.statusText}>{statusText}</Text>
         </View>
-
-        <MapView
-          ref={mapRef}
-          style={styles.map}
-          initialRegion={getInitialRegion()}
-          showsUserLocation={true}
-          showsTraffic={false}
-          showsBuildings={false}
-          showsPointsOfInterest={false}
-          mapType="standard"
-          zoomEnabled={true}
-          scrollEnabled={true}
-          rotateEnabled={false}
-          pitchEnabled={false}
-        >
-          {/* Entregador */}
-          {courier && courier_coords?.latitude && courier_coords?.longitude && (
-            <Marker
-              coordinate={{
-                latitude: courier_coords.latitude,
-                longitude: courier_coords.longitude,
-              }}
-              title="Entregador"
-              description={`Pedido #${pedido?.ORDER_ID || 'N/A'}`}
-            >
-              <View style={styles.courierMarker}>
-                <Fontisto name="motorcycle" size={28} color="white" />
-              </View>
-            </Marker>
-          )}
-
-          {/* Delivery/Restaurante */}
-          {delivery_coords?.latitude && delivery_coords?.longitude && (
-            <Marker
-              coordinate={{
-                latitude: delivery_coords.latitude,
-                longitude: delivery_coords.longitude,
-              }}
-              title={pedido?.DELIVERY_NOME || "Delivery"}
-              description="Ponto de coleta"
-            >
-              <View style={styles.deliveryMarker}>
-                <AntDesign name="pushpin" size={28} color="white" />
-              </View>
-            </Marker>
-          )}
-
-          {/* Destino de entrega */}
-          {pedido?.LATITUDE && pedido?.LONGITUDE && (
-            <Marker
-              coordinate={{
-                latitude: parseFloat(pedido.LATITUDE),
-                longitude: parseFloat(pedido.LONGITUDE)
-              }}
-              title={pedido?.CLIENTE_NOME || "Cliente"}
-              description="Localização de entrega"
-            >
-              <View style={styles.customerMarker}>
-                <Fontisto name="map-marker-alt" size={28} color="white" />
-              </View>
-            </Marker>
-          )}
-
-          {/* Área de cobertura */}
-          {showCoverageArea && delivery_coords && (
-            <Circle
-              center={delivery_coords}
-              radius={DELIVERY_RADIUS_KM * 1000} // Converter para metros
-              fillColor="rgba(255, 107, 53, 0.1)"
-              strokeColor="rgba(255, 107, 53, 0.3)"
-              strokeWidth={2}
-            />
-          )}
-
-          {/* Rota do entregador */}
-          {route_coords.length > 1 && (
-            <Polyline
-              coordinates={route_coords}
-              strokeWidth={4}
-              strokeColor="#FF6B35"
-              lineDashPattern={[5, 10]}
-            />
-          )}
-        </MapView>
-
-        {/* Controles do mapa */}
-        <View style={styles.mapControls}>
-          <TouchableOpacity
-            style={styles.controlButton}
-            onPress={centerMapOnCourier}
-          >
-            <MaterialIcons name="my-location" size={24} color="#FF6B35" />
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={styles.controlButton}
-            onPress={fitMarkersToMap}
-          >
-            <MaterialIcons name="zoom-out-map" size={24} color="#FF6B35" />
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            style={[styles.controlButton, showCoverageArea && styles.activeControl]}
-            onPress={toggleCoverageArea}
-          >
-            <MaterialIcons name="radio-button-checked" size={24} color="#FF6B35" />
-          </TouchableOpacity>
-        </View>
+        {distance && <Text style={styles.distanceText}>{distance} km em linha reta</Text>}
       </View>
+
+      {trackingError ? <Text style={styles.error}>{trackingError}</Text> : null}
+      {!courierCoords && !trackingError && (
+        <Text style={styles.message}>Aguardando a localização do entregador.</Text>
+      )}
+
+      <MapView
+        ref={mapRef}
+        style={styles.map}
+        initialRegion={{
+          ...(pickupCoords || deliveryCoords || INITIAL_REGION),
+          latitudeDelta: 0.02,
+          longitudeDelta: 0.02
+        }}
+        showsUserLocation
+        showsMyLocationButton={false}
+      >
+        {courierCoords && (
+          <Marker coordinate={courierCoords} title="Entregador">
+            <View style={styles.courierMarker}>
+              <FontAwesome5 name="motorcycle" size={18} color="#FFF" />
+            </View>
+          </Marker>
+        )}
+        {pickupCoords && (
+          <Marker coordinate={pickupCoords} title={pedido?.DELIVERY_NOME || 'Local de retirada'}>
+            <View style={styles.pickupMarker}>
+              <FontAwesome5 name="store" size={17} color="#FFF" />
+            </View>
+          </Marker>
+        )}
+        {deliveryCoords && (
+          <Marker coordinate={deliveryCoords} title="Endereço de entrega">
+            <View style={styles.deliveryMarker}>
+              <FontAwesome5 name="map-marker-alt" size={17} color="#FFF" />
+            </View>
+          </Marker>
+        )}
+        {courierCoords && routeTarget && (
+          <Polyline
+            coordinates={[courierCoords, routeTarget]}
+            strokeWidth={4}
+            strokeColor="#FF6B35"
+            lineDashPattern={[8, 6]}
+          />
+        )}
+      </MapView>
+
+      <View style={styles.mapControls}>
+        <TouchableOpacity style={styles.controlButton} onPress={centerOnCourier}>
+          <MaterialIcons name="my-location" size={24} color="#FF6B35" />
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.controlButton} onPress={fitMap}>
+          <MaterialIcons name="zoom-out-map" size={24} color="#FF6B35" />
+        </TouchableOpacity>
+      </View>
+      <Text style={styles.caption}>O traçado é aproximado; a localização é atualizada a cada 10 segundos.</Text>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  loadingContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#f8f9fa',
-  },
-  loadingText: {
-    marginTop: 16,
-    fontSize: 16,
-    color: '#6B7280',
-    fontWeight: '500',
-  },
+  container: { flex: 1, backgroundColor: '#FFF' },
+  center: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#FFF' },
   statusHeader: {
+    minHeight: 58,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 16,
-    backgroundColor: 'white',
+    paddingHorizontal: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#e5e5e5',
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 1,
-    },
-    shadowOpacity: 0.22,
-    shadowRadius: 2.22,
+    borderBottomColor: '#E5E7EB'
   },
-  statusInfo: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  statusText: {
-    marginLeft: 8,
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  distanceInfo: {
-    backgroundColor: '#f3f4f6',
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 20,
-  },
-  distanceText: {
-    fontSize: 14,
-    fontWeight: '500',
-    color: '#374151',
-  },
-  map: {
-    flex: 1,
-  },
-  mapControls: {
-    position: 'absolute',
-    right: 16,
-    bottom: 100,
-    flexDirection: 'column',
-    alignItems: 'center',
-  },
+  statusInfo: { flexDirection: 'row', alignItems: 'center', gap: 8, flex: 1 },
+  statusText: { color: '#222', fontWeight: '600', fontSize: 15 },
+  distanceText: { color: '#555', fontSize: 12 },
+  map: { flex: 1 },
+  message: { color: '#555', padding: 12, textAlign: 'center' },
+  error: { color: '#B91C1C', padding: 12, textAlign: 'center' },
+  caption: { color: '#666', fontSize: 11, padding: 8, textAlign: 'center' },
+  mapControls: { position: 'absolute', right: 14, bottom: 44, gap: 8 },
   controlButton: {
-    backgroundColor: 'white',
-    width: 50,
-    height: 50,
-    borderRadius: 25,
+    backgroundColor: '#FFF',
+    width: 48,
+    height: 48,
+    borderRadius: 24,
     justifyContent: 'center',
     alignItems: 'center',
-    marginVertical: 4,
-    elevation: 3,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 1,
-    },
-    shadowOpacity: 0.22,
-    shadowRadius: 2.22,
-  },
-  activeControl: {
-    backgroundColor: '#FFF3E8',
-    borderWidth: 2,
-    borderColor: '#FF6B35',
+    elevation: 3
   },
   courierMarker: {
     backgroundColor: '#FF6B35',
-    padding: 8,
-    borderRadius: 25,
-    borderWidth: 3,
-    borderColor: 'white',
-    elevation: 3,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
+    padding: 9,
+    borderRadius: 24,
+    borderWidth: 2,
+    borderColor: '#FFF'
+  },
+  pickupMarker: {
+    backgroundColor: '#3B82F6',
+    padding: 9,
+    borderRadius: 24,
+    borderWidth: 2,
+    borderColor: '#FFF'
   },
   deliveryMarker: {
-    backgroundColor: '#3B82F6',
-    padding: 8,
-    borderRadius: 25,
-    borderWidth: 3,
-    borderColor: 'white',
-    elevation: 3,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-  },
-  customerMarker: {
     backgroundColor: '#22C55E',
-    padding: 8,
-    borderRadius: 25,
-    borderWidth: 3,
-    borderColor: 'white',
-    elevation: 3,
-    shadowColor: '#000',
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-  },
+    padding: 9,
+    borderRadius: 24,
+    borderWidth: 2,
+    borderColor: '#FFF'
+  }
 });

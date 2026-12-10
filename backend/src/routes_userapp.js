@@ -276,8 +276,9 @@ router.get('/user-app/pedido/:id', async (req, res) => {
   try {
     const id = req.params.id;
     const [result] = await db.query(`
-      select p.PEDIDO_ID, 
-      p.DELIVERY_ID, d.DELIVERY_NOME, d.URL_IMAGEM as imagem_delivery, d.TELEFONE as telefone_delivery, 
+      select p.PEDIDO_ID,
+      p.DELIVERY_ID, p.COURIER_ID, p.COURIER_STATUS,
+      d.DELIVERY_NOME, d.URL_IMAGEM as imagem_delivery, d.TELEFONE as telefone_delivery,
       concat(d.ENDERECO, ', ', d.NUMERO, ' ', d.COMPLEMENTO, ', ', d.BAIRRO, ', ', d.CIDADE, '-', d.UF, ', ', d.CEP) as endereco_delivery, 
       date_format(p.DATA, '%d/%m/%Y %H:%i:%s') as data_pedido, 
       concat(u.NOME, ' ', u.SOBRENOME) as nome_cliente, u.TELEFONE as telefone_cliente, 
@@ -322,6 +323,8 @@ router.get('/user-app/pedido/:id', async (req, res) => {
           LONGITUDE: pedidoResult.LONGITUDE,
           TELEFONE: pedidoResult.telefone_cliente,
           DELIVERY_ID: pedidoResult.DELIVERY_ID,
+          COURIER_ID: pedidoResult.COURIER_ID,
+          COURIER_STATUS: pedidoResult.COURIER_STATUS,
           DELIVERY_NOME: pedidoResult.DELIVERY_NOME,
           DELIVERY_IMG: pedidoResult.imagem_delivery,
           DELIVERY_TELEFONE: pedidoResult.telefone_delivery,

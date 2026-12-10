@@ -2,7 +2,7 @@
   "expo": {
     "name": "CourierApp - DeliveryBairro",
     "slug": "courierapp-deliverybairro",
-    "version": "1.0.0",
+    "version": "3.2.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -24,6 +24,11 @@
         "backgroundColor": "#FFFFFF"
       },
       "package": "com.deliverybairro.courierapp",
+      "config": {
+        "googleMaps": {
+          "apiKey": "AIzaSyC6YSUb6L47sKu1ykiKFSsfdTfJNmhlgx4"
+        }
+      },      
       "permissions": [
         "ACCESS_FINE_LOCATION",
         "ACCESS_COARSE_LOCATION",

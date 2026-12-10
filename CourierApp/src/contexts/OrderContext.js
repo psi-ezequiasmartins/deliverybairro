@@ -1,5 +1,4 @@
-import React, { createContext, useState, useContext, useEffect } from 'react';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import React, { createContext, useState, useEffect, useCallback } from 'react';
 import api from '../config/apiAxios';
 import Logger from '../utils/logger';
 
@@ -46,10 +45,14 @@ export function OrderProvider({ children }) {
 
       if (response.data?.success) {
         // Remove da lista de disponíveis e adiciona aos aceitos
-        const acceptedOrder = availableOrders.find(order => order.ORDER_ID === orderId);
+        const acceptedOrder = availableOrders.find(order => String(order.ORDER_ID) === String(orderId));
         if (acceptedOrder) {
-          setAvailableOrders(prev => prev.filter(order => order.ORDER_ID !== orderId));
-          setAcceptedOrders(prev => [...prev, { ...acceptedOrder, STATUS: 'accepted' }]);
+          setAvailableOrders(prev => prev.filter(order => String(order.ORDER_ID) !== String(orderId)));
+          setAcceptedOrders(prev => [...prev, {
+            ...acceptedOrder,
+            STATUS: 'accepted',
+            COURIER_STATUS: 'accepted'
+          }]);
         }
 
         Logger.success('CourierOrders', 'Pedido aceito com sucesso', { orderId });
@@ -70,8 +73,8 @@ export function OrderProvider({ children }) {
         // Atualiza status do pedido
         setAcceptedOrders(prev =>
           prev.map(order =>
-            order.ORDER_ID === orderId
-              ? { ...order, STATUS: 'picking_up' }
+            String(order.ORDER_ID) === String(orderId)
+              ? { ...order, STATUS: 'picking_up', COURIER_STATUS: 'picking_up' }
               : order
           )
         );
@@ -91,13 +94,13 @@ export function OrderProvider({ children }) {
       const response = await api.put(`/api/courier/orders/${orderId}/pickup/confirm`);
 
       if (response.data?.success) {
-        const order = acceptedOrders.find(o => o.ORDER_ID === orderId);
+        const order = acceptedOrders.find(o => String(o.ORDER_ID) === String(orderId));
         if (order) {
           setCurrentDelivery({ ...order, STATUS: 'in_delivery' });
           setAcceptedOrders(prev =>
             prev.map(o =>
-              o.ORDER_ID === orderId
-                ? { ...o, STATUS: 'in_delivery' }
+              String(o.ORDER_ID) === String(orderId)
+                ? { ...o, STATUS: 'in_delivery', COURIER_STATUS: 'in_delivery', ORDER_STATUS: 'SAIU_PARA_ENTREGA' }
                 : o
             )
           );
@@ -119,7 +122,7 @@ export function OrderProvider({ children }) {
 
       if (response.data?.success) {
         setCurrentDelivery(prev =>
-          prev ? { ...prev, STATUS: 'delivering' } : null
+          prev ? { ...prev, STATUS: 'in_delivery', COURIER_STATUS: 'in_delivery' } : null
         );
 
         Logger.info('CourierOrders', 'Entrega iniciada', { orderId });
@@ -141,7 +144,7 @@ export function OrderProvider({ children }) {
 
       if (response.data?.success) {
         // Remove da lista de aceitos e limpa entrega atual
-        setAcceptedOrders(prev => prev.filter(order => order.ORDER_ID !== orderId));
+        setAcceptedOrders(prev => prev.filter(order => String(order.ORDER_ID) !== String(orderId)));
         setCurrentDelivery(null);
 
         Logger.success('CourierOrders', 'Entrega finalizada', { orderId });
@@ -154,7 +157,7 @@ export function OrderProvider({ children }) {
   }
 
   // Atualizar localização durante a entrega
-  async function updateDeliveryLocation(orderId, location) {
+  const updateDeliveryLocation = useCallback(async (orderId, location) => {
     try {
       await api.put(`/api/courier/orders/${orderId}/location`, {
         latitude: location.latitude,
@@ -163,13 +166,15 @@ export function OrderProvider({ children }) {
       });
 
       Logger.debug('CourierOrders', 'Localização atualizada', { orderId, location });
+      return true;
     } catch (error) {
       Logger.error('CourierOrders', 'Erro ao atualizar localização', { error: error.message });
+      return false;
     }
-  }
+  }, []);
 
   // Buscar detalhes de um pedido específico
-  async function fetchOrderDetails(orderId) {
+  const fetchOrderDetails = useCallback(async (orderId) => {
     try {
       const response = await api.get(`/api/courier/orders/${orderId}`);
       return response.data;
@@ -177,7 +182,7 @@ export function OrderProvider({ children }) {
       Logger.error('CourierOrders', 'Erro ao buscar detalhes do pedido', { error: error.message, orderId });
       return null;
     }
-  }
+  }, []);
 
   // Rejeitar um pedido
   async function rejectOrder(orderId, reason = '') {
@@ -185,7 +190,7 @@ export function OrderProvider({ children }) {
       const response = await api.post(`/api/courier/orders/${orderId}/reject`, { reason });
 
       if (response.data?.success) {
-        setAvailableOrders(prev => prev.filter(order => order.ORDER_ID !== orderId));
+        setAvailableOrders(prev => prev.filter(order => String(order.ORDER_ID) !== String(orderId)));
         Logger.info('CourierOrders', 'Pedido rejeitado', { orderId, reason });
         return { success: true };
       }

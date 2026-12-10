@@ -48,7 +48,7 @@ export default function AppRoutes() {
         <Stack.Screen
           name="Navigation"
           component={Navigation}
-          options={{ title: 'Navegação' }}
+          options={{ title: 'Navegação', headerShown: false }}
         />
       </Stack.Navigator>
     );

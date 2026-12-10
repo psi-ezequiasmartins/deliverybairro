@@ -101,6 +101,7 @@ export default function Orders({ navigation }) {
 
   const getStatusColor = (status) => {
     switch (status) {
+      case 'available': return '#F59E0B';
       case 'pending': return '#F59E0B';
       case 'accepted': return '#3B82F6';
       case 'picking_up': return '#8B5CF6';
@@ -112,6 +113,7 @@ export default function Orders({ navigation }) {
 
   const getStatusText = (status) => {
     switch (status) {
+      case 'available': return 'Pronto para coleta';
       case 'pending': return 'Pendente';
       case 'accepted': return 'Aceito';
       case 'picking_up': return 'Coletando';

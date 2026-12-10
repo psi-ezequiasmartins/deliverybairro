@@ -38,10 +38,20 @@ export default function OrderDetails({ route, navigation }) {
   useEffect(() => {
     loadOrderDetails();
 
+    const orderRoom = `order_${orderId}`;
+    const joinOrderRoom = () => socket.emit('joinRoom', orderRoom);
+    socket.on('connect', joinOrderRoom);
+    if (socket.connected) joinOrderRoom();
+
     // Escuta atualização em tempo real para este pedido
     const handler = (data) => {
-      if (data?.id === orderId && data?.status) {
-        setOrder(prev => prev ? { ...prev, STATUS: data.status } : prev);
+      if (String(data?.orderId) === String(orderId) && data?.status) {
+        setOrder(prev => prev ? {
+          ...prev,
+          ORDER_STATUS: data.status,
+          STATUS: data.courierStatus || prev.STATUS,
+          COURIER_STATUS: data.courierStatus || prev.COURIER_STATUS
+        } : prev);
         Logger.info('OrderDetails', 'Status atualizado via websocket', data);
       }
     };
@@ -49,6 +59,8 @@ export default function OrderDetails({ route, navigation }) {
 
     return () => {
       socket.off('orderStatusUpdated', handler);
+      socket.off('connect', joinOrderRoom);
+      if (socket.connected) socket.emit('leaveRoom', orderRoom);
     };
   }, [orderId]);
 
@@ -84,8 +96,13 @@ export default function OrderDetails({ route, navigation }) {
             setActionLoading(false);
 
             if (result.success) {
-              setOrder(prev => ({ ...prev, STATUS: 'picking_up' }));
-              Alert.alert('Sucesso', 'Coleta iniciada!');
+              const nextOrder = {
+                ...order,
+                STATUS: 'picking_up',
+                COURIER_STATUS: 'picking_up'
+              };
+              setOrder(nextOrder);
+              navigation.navigate('Navigation', { orderId, order: nextOrder });
             } else {
               Alert.alert('Erro', result.message || 'Não foi possível iniciar a coleta');
             }
@@ -109,7 +126,12 @@ export default function OrderDetails({ route, navigation }) {
             setActionLoading(false);
 
             if (result.success) {
-              setOrder(prev => ({ ...prev, STATUS: 'in_delivery' }));
+              setOrder(prev => ({
+                ...prev,
+                STATUS: 'in_delivery',
+                COURIER_STATUS: 'in_delivery',
+                ORDER_STATUS: 'SAIU_PARA_ENTREGA'
+              }));
               Alert.alert('Sucesso', 'Coleta confirmada! Agora vá entregar ao cliente.');
             } else {
               Alert.alert('Erro', result.message || 'Não foi possível confirmar a coleta');
@@ -126,8 +148,9 @@ export default function OrderDetails({ route, navigation }) {
     setActionLoading(false);
 
     if (result.success) {
-      setOrder(prev => ({ ...prev, STATUS: 'delivering' }));
-      navigation.navigate('Navigation', { orderId, order });
+      const nextOrder = { ...order, STATUS: 'in_delivery', COURIER_STATUS: 'in_delivery' };
+      setOrder(nextOrder);
+      navigation.navigate('Navigation', { orderId, order: nextOrder });
     } else {
       Alert.alert('Erro', result.message || 'Não foi possível iniciar a entrega');
     }
@@ -212,20 +235,30 @@ export default function OrderDetails({ route, navigation }) {
 
       case 'picking_up':
         return (
-          <TouchableOpacity
-            style={[styles.actionButton, { backgroundColor: '#FF6B35' }]}
-            onPress={handleConfirmPickup}
-            disabled={actionLoading}
-          >
-            {actionLoading ? (
-              <ActivityIndicator color="#FFF" />
-            ) : (
-              <>
-                <FontAwesome5 name="check" size={16} color="#FFF" />
-                <Text style={styles.actionButtonText}>Confirmar Coleta</Text>
-              </>
-            )}
-          </TouchableOpacity>
+          <View style={styles.deliveryActions}>
+            <TouchableOpacity
+              style={[styles.actionButton, { backgroundColor: '#3B82F6', flex: 1, marginRight: 10 }]}
+              onPress={() => navigation.navigate('Navigation', { orderId, order })}
+              disabled={actionLoading}
+            >
+              <FontAwesome5 name="map-marked-alt" size={16} color="#FFF" />
+              <Text style={styles.actionButtonText}>Navegar até coleta</Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.actionButton, { backgroundColor: '#FF6B35', flex: 1 }]}
+              onPress={handleConfirmPickup}
+              disabled={actionLoading}
+            >
+              {actionLoading ? (
+                <ActivityIndicator color="#FFF" />
+              ) : (
+                <>
+                  <FontAwesome5 name="check" size={16} color="#FFF" />
+                  <Text style={styles.actionButtonText}>Confirmar coleta</Text>
+                </>
+              )}
+            </TouchableOpacity>
+          </View>
         );
 
       case 'in_delivery':

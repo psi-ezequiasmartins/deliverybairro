@@ -551,9 +551,13 @@ router.post('/api/courier/authenticate', async (req, res) => {
     }
 
     const [couriers] = await db.query(
-      `SELECT COURIER_ID, NOME, SOBRENOME, EMAIL, TELEFONE, TRANSPORTE, PLACA, URL_IMAGEM, CHV
-       FROM couriers
-       WHERE EMAIL = ? AND \`PASSWORD\` = ? AND CHV = '1'
+      `SELECT c.COURIER_ID, c.NOME, c.SOBRENOME, c.EMAIL, c.TELEFONE,
+        c.TRANSPORTE, c.PLACA, c.URL_IMAGEM, c.CHV, c.STATUS,
+        (SELECT COUNT(*) FROM pedidos p
+          WHERE p.COURIER_ID = c.COURIER_ID AND p.COURIER_STATUS = 'delivered'
+        ) AS TOTAL_DELIVERIES
+       FROM couriers c
+       WHERE c.EMAIL = ? AND c.\`PASSWORD\` = ? AND c.CHV = '1'
        LIMIT 1`,
       [EMAIL.trim().toLowerCase(), hashPassword(PASSWORD)]
     );
@@ -601,7 +605,10 @@ router.post('/api/courier/authenticate', async (req, res) => {
         TELEFONE: courier.TELEFONE,
         TRANSPORTE: courier.TRANSPORTE,
         PLACA: courier.PLACA,
-        URL_IMAGEM: courier.URL_IMAGEM
+        URL_IMAGEM: courier.URL_IMAGEM,
+        STATUS: courier.STATUS,
+        TOTAL_DELIVERIES: courier.TOTAL_DELIVERIES,
+        RATING: 0
       }
     });
   } catch (error) {

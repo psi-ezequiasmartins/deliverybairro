@@ -38,10 +38,10 @@ Aplicativo React Native + Expo para entregadores do DelireryBairro. Permite que 
 
 ## 📱 Tecnologias
 
-- **React Native** 0.81.5
-- **Expo SDK** ~54.0.0
+- **React Native** 0.88.2
+- **Expo SDK** ~58.1.1
 - **React Navigation** 7.x
-- **React Native Maps** 1.20.1
+- **React Native Maps** 1.29.11
 - **React Native Maps Directions** 1.9.0
 - **Axios** para API calls
 - **i18next** para internacionalização
@@ -116,7 +116,9 @@ CourierApp/
 
 ## 🔧 Backend Integration
 
-O backend do CourierApp usa as mesmas tabelas do DeliveryApp e UserApp (`pedidos`, `usuarios`, `deliveries` e `couriers`). Antes de publicar o backend, aplique uma vez a migration `backend/migrations/20261210_courier_delivery_tracking.sql` no banco configurado. Ela adiciona a atribuição do entregador, os estados da coleta/entrega e a última localização do pedido.
+O backend do CourierApp usa as mesmas tabelas do DeliveryApp e UserApp (`pedidos`, `usuarios`, `deliveries` e `couriers`). Antes de publicar o backend, aplique somente as migrations pendentes, após backup: `backend/migrations/20261210_courier_delivery_tracking.sql` e `backend/migrations/20261210_remove_courier_password.sql`. A primeira adiciona a atribuição do entregador, os estados da coleta/entrega e a última localização do pedido; a segunda remove a senha legada de `couriers`. Não reaplique uma migration já executada.
+
+O login do CourierApp usa o mesmo e-mail e senha do UserApp, validados em `usuarios`. O perfil operacional precisa existir em `couriers` com o mesmo e-mail e estar ativo; essa tabela não armazena senha. O cadastro de perfil valida as credenciais do usuário, e a recuperação de senha atualiza a conta compartilhada em `usuarios`.
 
 O ciclo de entrega considera pedidos `PRONTO_PARA_RETIRADA`, registra a retirada como `SAIU_PARA_ENTREGA` e conclui como `ENTREGUE`. O status detalhado do entregador fica em `COURIER_STATUS`, sem substituir os estados existentes do DeliveryApp.
 

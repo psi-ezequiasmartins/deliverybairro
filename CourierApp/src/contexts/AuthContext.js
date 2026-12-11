@@ -76,7 +76,7 @@ export function AuthProvider({ children }) {
     try {
       const { data } = await api.post('/api/courier/authenticate', {
         EMAIL: email.trim(),
-        PASSWORD: password,
+        PASSWORD: password.trim(),
         timezoneOffset: new Date().getTimezoneOffset()
       });
       if (!data.token || !data.courier?.COURIER_ID) {
@@ -113,7 +113,7 @@ export function AuthProvider({ children }) {
         TELEFONE: courierData.TELEFONE,
         TRANSPORTE: courierData.TRANSPORTE,
         PLACA: courierData.PLACA || '',
-        PASSWORD: courierData.password
+        PASSWORD: courierData.password.trim()
       });
       Alert.alert('Cadastro Realizado', 'Seu cadastro foi realizado com sucesso!', [
         { text: 'OK', onPress: () => courierData.navigation?.goBack() }
@@ -123,9 +123,12 @@ export function AuthProvider({ children }) {
         message: error.message,
         response: error.response?.data
       });
-      const message = error.response?.data?.error === 'EMAIL_ALREADY_REGISTERED'
-        ? 'Este e-mail já possui cadastro. Use a recuperação de senha.'
-        : error.response?.data?.details || 'Não foi possível concluir o cadastro.';
+      const errorCode = error.response?.data?.error;
+      const message = errorCode === 'EMAIL_ALREADY_REGISTERED'
+        ? 'Este e-mail já possui perfil de entregador.'
+        : errorCode === 'INVALID_USER_ACCOUNT'
+          ? 'Informe o e-mail e a senha da sua conta ativa no UserApp.'
+          : error.response?.data?.details || 'Não foi possível concluir o cadastro.';
       Alert.alert('Erro no Cadastro', message);
     } finally {
       setLoading(false);

@@ -200,7 +200,7 @@ export default function SignUp({ navigation }) {
               <FontAwesome5 name="lock" size={20} color="#666" style={styles.inputIcon} />
               <TextInput
                 style={[styles.input, { paddingRight: 50 }]}
-                placeholder="Senha"
+                placeholder="Senha da conta UserApp"
                 placeholderTextColor="#666"
                 value={formData.password}
                 onChangeText={(value) => updateFormData('password', value)}

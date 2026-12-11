@@ -557,7 +557,9 @@ router.post('/api/courier/authenticate', async (req, res) => {
           WHERE p.COURIER_ID = c.COURIER_ID AND p.COURIER_STATUS = 'delivered'
         ) AS TOTAL_DELIVERIES
        FROM couriers c
-       WHERE c.EMAIL = ? AND c.\`PASSWORD\` = ? AND c.CHV = '1'
+       INNER JOIN usuarios u ON u.EMAIL = c.EMAIL
+       WHERE c.EMAIL = ? AND c.CHV = '1'
+         AND u.CHV = '1' AND u.\`PASSWORD\` = ?
        LIMIT 1`,
       [EMAIL.trim().toLowerCase(), hashPassword(PASSWORD)]
     );
@@ -656,14 +658,23 @@ router.post('/api/courier/register', async (req, res) => {
       return res.status(409).json({ error: 'EMAIL_ALREADY_REGISTERED' });
     }
 
+    const [users] = await db.query(
+      'SELECT `PASSWORD`, CHV FROM usuarios WHERE EMAIL = ? LIMIT 1',
+      [email]
+    );
+    if (!users.length || users[0].CHV !== '1' ||
+        users[0].PASSWORD !== hashPassword(PASSWORD)) {
+      return res.status(401).json({ error: 'INVALID_USER_ACCOUNT' });
+    }
+
     const [result] = await db.query(`
       INSERT INTO couriers (
-        NOME, SOBRENOME, TELEFONE, EMAIL, \`PASSWORD\`,
+        NOME, SOBRENOME, TELEFONE, EMAIL,
         TRANSPORTE, PLACA, URL_IMAGEM, CHV
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, '', '1')
+      ) VALUES (?, ?, ?, ?, ?, ?, '', '1')
     `, [
       NOME.trim(), SOBRENOME.trim(), TELEFONE.trim(), email,
-      hashPassword(PASSWORD), TRANSPORTE, PLACA || ''
+      TRANSPORTE, PLACA || ''
     ]);
 
     return res.status(201).json({

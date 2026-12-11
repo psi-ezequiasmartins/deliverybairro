@@ -4,7 +4,7 @@ const db = require('../config/database');
 
 const accounts = {
   user: { table: 'usuarios', idColumn: 'USER_ID', label: 'usuário' },
-  courier: { table: 'couriers', idColumn: 'COURIER_ID', label: 'entregador' }
+  courier: { label: 'entregador' }
 };
 
 function getMailer() {
@@ -22,13 +22,24 @@ async function requestPasswordReset(accountType, email) {
   const account = accounts[accountType];
   if (!account) throw new Error('Tipo de conta inválido');
 
-  const [rows] = await db.query(
-    `SELECT ${account.idColumn} AS accountId
-     FROM ${account.table}
-     WHERE EMAIL = ? AND CHV = '1'
-     LIMIT 1`,
-    [email]
-  );
+  const [rows] = accountType === 'courier'
+    ? await db.query(
+      `SELECT courier.COURIER_ID AS accountId
+       FROM couriers AS courier
+       INNER JOIN usuarios AS user_account
+         ON user_account.EMAIL = courier.EMAIL
+       WHERE courier.EMAIL = ? AND courier.CHV = '1'
+         AND user_account.CHV = '1'
+       LIMIT 1`,
+      [email]
+    )
+    : await db.query(
+      `SELECT ${account.idColumn} AS accountId
+       FROM ${account.table}
+       WHERE EMAIL = ? AND CHV = '1'
+       LIMIT 1`,
+      [email]
+    );
 
   if (rows.length === 0) return;
 
@@ -59,19 +70,39 @@ async function resetPassword(accountType, email, code, passwordHash) {
   if (!account) throw new Error('Tipo de conta inválido');
 
   const codeHash = crypto.createHash('sha256').update(code).digest('hex');
-  const [result] = await db.query(
-    `UPDATE ${account.table} AS account
-     INNER JOIN auth_password_resets AS reset
-       ON reset.ACCOUNT_ID = account.${account.idColumn}
-       AND reset.ACCOUNT_TYPE = ?
-     SET account.\`PASSWORD\` = ?, reset.USED_AT = NOW()
-     WHERE account.EMAIL = ? AND account.CHV = '1'
-       AND reset.CODE_HASH = ? AND reset.EXPIRES_AT > NOW()
-       AND reset.USED_AT IS NULL`,
-    [accountType, passwordHash, email, codeHash]
-  );
+  let affectedRows;
+  if (accountType === 'courier') {
+    const [result] = await db.query(
+      `UPDATE usuarios AS user_account
+       INNER JOIN couriers AS courier
+         ON courier.EMAIL = user_account.EMAIL
+       INNER JOIN auth_password_resets AS reset
+         ON reset.ACCOUNT_ID = courier.COURIER_ID
+         AND reset.ACCOUNT_TYPE = 'courier'
+       SET user_account.\`PASSWORD\` = ?, reset.USED_AT = NOW()
+       WHERE courier.EMAIL = ? AND courier.CHV = '1'
+         AND user_account.CHV = '1'
+         AND reset.CODE_HASH = ? AND reset.EXPIRES_AT > NOW()
+         AND reset.USED_AT IS NULL`,
+      [passwordHash, email, codeHash]
+    );
+    affectedRows = result.affectedRows;
+  } else {
+    const [result] = await db.query(
+      `UPDATE ${account.table} AS account
+       INNER JOIN auth_password_resets AS reset
+         ON reset.ACCOUNT_ID = account.${account.idColumn}
+         AND reset.ACCOUNT_TYPE = ?
+       SET account.\`PASSWORD\` = ?, reset.USED_AT = NOW()
+       WHERE account.EMAIL = ? AND account.CHV = '1'
+         AND reset.CODE_HASH = ? AND reset.EXPIRES_AT > NOW()
+         AND reset.USED_AT IS NULL`,
+      [accountType, passwordHash, email, codeHash]
+    );
+    affectedRows = result.affectedRows;
+  }
 
-  if (result.affectedRows === 0) return false;
+  if (affectedRows === 0) return false;
 
   await db.query(
     `DELETE FROM auth_password_resets

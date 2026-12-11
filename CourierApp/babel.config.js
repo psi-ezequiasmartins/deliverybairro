@@ -3,11 +3,16 @@ module.exports = function (api) {
   return {
     presets: ['babel-preset-expo'],
     plugins: [
-      'react-native-reanimated/plugin',
       ['module:react-native-dotenv', {
         moduleName: '@env',
         path: '.env',
-      }]
+        safe: false,
+        allowUndefined: false,
+        blacklist: null,
+        whitelist: null,
+        verbose: false
+      }],
+      'react-native-reanimated/plugin'
     ],
   };
 };

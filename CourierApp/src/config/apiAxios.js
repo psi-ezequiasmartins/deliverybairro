@@ -5,24 +5,13 @@
 
 import axios from "axios";
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { BASE_URL } from '@env';
 
-// Fallback para BASE_URL caso @env falhe
-const fallbackBaseUrl = __DEV__
-  ? 'http://192.168.0.9:33570'
-  : 'https://srv.deliverybairro.com';
-let BASE_URL;
 export const isDevelopment = __DEV__;
 
-try {
-  const env = require('@env');
-  BASE_URL = env.BASE_URL;
-} catch {
-  BASE_URL = fallbackBaseUrl;
+if (!BASE_URL) {
+  throw new Error('BASE_URL não está definida no arquivo .env');
 }
-
-if (!BASE_URL) BASE_URL = fallbackBaseUrl;
-
-export { BASE_URL };
 
 const api = axios.create({
   baseURL: BASE_URL,

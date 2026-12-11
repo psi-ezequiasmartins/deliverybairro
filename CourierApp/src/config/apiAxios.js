@@ -8,7 +8,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // Fallback para BASE_URL caso @env falhe
 const fallbackBaseUrl = __DEV__
-  ? 'http://192.168.0.11:33570'
+  ? 'http://192.168.0.9:33570'
   : 'https://srv.deliverybairro.com';
 let BASE_URL;
 export const isDevelopment = __DEV__;

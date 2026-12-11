@@ -84,11 +84,18 @@ export function AuthProvider({ children }) {
       }
       await saveCourierSession(data.token, data.expiresIn, data.courier);
     } catch (error) {
+      const status = error.response?.status;
       Logger.errorCritical('CourierAuth', 'Erro no login', {
         message: error.message,
+        status,
         response: error.response?.data
       });
-      Alert.alert('Erro no Login', 'E-mail ou senha inválidos.');
+      const message = status === 401
+        ? 'E-mail ou senha inválidos.'
+        : status
+          ? 'Não foi possível concluir o login. Tente novamente mais tarde.'
+          : 'Não foi possível conectar ao servidor. Verifique sua conexão.';
+      Alert.alert('Erro no Login', message);
       setAuthenticated(false);
       setCourier(null);
     } finally {

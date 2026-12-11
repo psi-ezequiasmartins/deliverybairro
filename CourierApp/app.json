@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "DeliveryBairro Courier",
+    "slug": "courierapp",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": ["**/*"],
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Permitir que o CourierApp use sua localização durante as entregas."
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "backgroundColor": "#FFFFFF"
+        }
+      ]
+    ],
+    "android": {
+      "package": "com.deliverybairro.courierapp",
+      "icon": "./assets/icon.png",
+      "permissions": ["ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "INTERNET"]
+    },
+    "ios": {
+      "bundleIdentifier": "com.deliverybairro.courierapp",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Sua localização é usada para navegar até a retirada e a entrega e atualizar o cliente."
+      }
+    },
+    "web": {
+      "favicon": "./assets/icon.png"
+    }
+  }
+}

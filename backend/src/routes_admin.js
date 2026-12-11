@@ -680,13 +680,15 @@ router.get('/orders/:id', adminAuthMiddleware, async (req, res) => {
         u.TELEFONE as USUARIO_TELEFONE,
         d.DELIVERY_NOME as DELIVERY_NOME,
         d.TELEFONE as DELIVERY_TELEFONE,
-        NULL as COURIER_NOME,
-        NULL as COURIER_TELEFONE,
+        CONCAT_WS(' ', courier_user.NOME, courier_user.SOBRENOME) as COURIER_NOME,
+        courier_user.TELEFONE as COURIER_TELEFONE,
         'Não especificado' as FORMA_PAGAMENTO,
         '' as OBSERVACOES
       FROM pedidos p
       LEFT JOIN usuarios u ON p.USER_ID = u.USER_ID
       INNER JOIN deliveries d ON p.DELIVERY_ID = d.DELIVERY_ID
+      LEFT JOIN couriers courier ON p.COURIER_ID = courier.COURIER_ID
+      LEFT JOIN usuarios courier_user ON courier.USER_ID = courier_user.USER_ID
       WHERE p.PEDIDO_ID = ?
     `, [id]);
 
@@ -697,12 +699,13 @@ router.get('/orders/:id', adminAuthMiddleware, async (req, res) => {
     // Buscar itens do pedido
     const [itens] = await db.query(`
       SELECT 
-        ip.*,
+        i.*,
         pr.PRODUTO_NOME,
-        ip.VR_ITEM as VALOR_UNITARIO
-      FROM itens_pedido ip
-      INNER JOIN produtos pr ON ip.PRODUTO_ID = pr.PRODUTO_ID
-      WHERE ip.PEDIDO_ID = ?
+        i.QTD as QUANTIDADE,
+        i.VR_UNITARIO as VALOR_UNITARIO
+      FROM itens i
+      INNER JOIN produtos pr ON i.PRODUTO_ID = pr.PRODUTO_ID
+      WHERE i.PEDIDO_ID = ?
     `, [id]);
 
     return res.status(200).json({
@@ -714,6 +717,96 @@ router.get('/orders/:id', adminAuthMiddleware, async (req, res) => {
   } catch (error) {
     console.error('Erro ao buscar pedido:', error);
     return res.status(500).json({ error: 'Erro ao buscar pedido' });
+  }
+});
+
+router.get('/couriers', adminAuthMiddleware, async (req, res) => {
+  try {
+    const [couriers] = await db.query(`
+      SELECT c.COURIER_ID, c.USER_ID,
+             u.NOME, u.SOBRENOME,
+             CONCAT_WS(' ', u.NOME, u.SOBRENOME) AS COURIER_NOME,
+             u.EMAIL, u.TELEFONE,
+             c.TRANSPORTE AS VEICULO, c.PLACA,
+             CAST(c.CHV AS CHAR) AS STATUS,
+             CAST(c.CHV AS UNSIGNED) AS ATIVO,
+             c.STATUS AS DISPONIBILIDADE,
+             c.CREATED_AT,
+             COUNT(CASE WHEN p.COURIER_STATUS = 'delivered' THEN 1 END) AS totalEntregas,
+             0 AS rating
+      FROM couriers c
+      INNER JOIN usuarios u ON u.USER_ID = c.USER_ID
+      LEFT JOIN pedidos p ON p.COURIER_ID = c.COURIER_ID
+      GROUP BY c.COURIER_ID, c.USER_ID, u.NOME, u.SOBRENOME, u.EMAIL,
+               u.TELEFONE, c.TRANSPORTE, c.PLACA, c.CHV, c.STATUS, c.CREATED_AT
+      ORDER BY c.COURIER_ID DESC
+    `);
+    return res.status(200).json({ couriers });
+  } catch (error) {
+    console.error('Erro ao buscar entregadores:', error.message);
+    return res.status(500).json({ error: 'Erro ao buscar entregadores' });
+  }
+});
+
+router.get('/couriers/:id', adminAuthMiddleware, async (req, res) => {
+  try {
+    const [couriers] = await db.query(`
+      SELECT c.COURIER_ID, c.USER_ID, u.NOME, u.SOBRENOME,
+             CONCAT_WS(' ', u.NOME, u.SOBRENOME) AS COURIER_NOME,
+             u.EMAIL, u.TELEFONE, u.URL_IMAGEM,
+             c.TRANSPORTE AS VEICULO, c.PLACA,
+             CAST(c.CHV AS UNSIGNED) AS ATIVO, c.STATUS AS DISPONIBILIDADE,
+             c.CREATED_AT,
+             COUNT(CASE WHEN p.COURIER_STATUS = 'delivered' THEN 1 END) AS totalEntregas,
+             0 AS rating, 0 AS totalAvaliacoes
+      FROM couriers c
+      INNER JOIN usuarios u ON u.USER_ID = c.USER_ID
+      LEFT JOIN pedidos p ON p.COURIER_ID = c.COURIER_ID
+      WHERE c.COURIER_ID = ?
+      GROUP BY c.COURIER_ID, c.USER_ID, u.NOME, u.SOBRENOME, u.EMAIL,
+               u.TELEFONE, u.URL_IMAGEM, c.TRANSPORTE, c.PLACA, c.CHV,
+               c.STATUS, c.CREATED_AT
+      LIMIT 1
+    `, [req.params.id]);
+    if (!couriers.length) return res.status(404).json({ error: 'Entregador não encontrado' });
+
+    const [ultimasEntregas] = await db.query(
+      `SELECT PEDIDO_ID, DATA, STATUS
+       FROM pedidos
+       WHERE COURIER_ID = ?
+       ORDER BY DATA DESC
+       LIMIT 5`,
+      [req.params.id]
+    );
+    return res.status(200).json({
+      courier: { ...couriers[0], ultimasEntregas }
+    });
+  } catch (error) {
+    console.error('Erro ao buscar entregador:', error.message);
+    return res.status(500).json({ error: 'Erro ao buscar entregador' });
+  }
+});
+
+router.put('/couriers/:id/toggle-status', adminAuthMiddleware, requireRole('SUPER_ADMIN', 'ADMIN'), async (req, res) => {
+  try {
+    const [current] = await db.query(
+      'SELECT CHV FROM couriers WHERE COURIER_ID = ? LIMIT 1',
+      [req.params.id]
+    );
+    if (!current.length) return res.status(404).json({ error: 'Entregador não encontrado' });
+    const newStatus = String(current[0].CHV) === '1' ? '0' : '1';
+    await db.query(
+      `UPDATE couriers SET CHV = ?, STATUS = 'offline' WHERE COURIER_ID = ?`,
+      [newStatus, req.params.id]
+    );
+    return res.status(200).json({
+      success: true,
+      courierId: Number(req.params.id),
+      active: newStatus === '1'
+    });
+  } catch (error) {
+    console.error('Erro ao alterar status do entregador:', error.message);
+    return res.status(500).json({ error: 'Erro ao alterar status do entregador' });
   }
 });
 

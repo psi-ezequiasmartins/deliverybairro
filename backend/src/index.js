@@ -25,6 +25,7 @@ app.use(cors());
 app.use('/uploads', express.static(path.resolve(__dirname, '../uploads')));
 app.use('/admin', routes_admin);  // Admin PRIMEIRO, antes do middleware global
 app.use(routes);
+app.use(routes_courier);
 app.use(routes_delivery);
 app.use(routes_user);
 app.use(sendmail);

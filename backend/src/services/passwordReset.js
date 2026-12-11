@@ -27,8 +27,8 @@ async function requestPasswordReset(accountType, email) {
       `SELECT courier.COURIER_ID AS accountId
        FROM couriers AS courier
        INNER JOIN usuarios AS user_account
-         ON user_account.EMAIL = courier.EMAIL
-       WHERE courier.EMAIL = ? AND courier.CHV = '1'
+         ON user_account.USER_ID = courier.USER_ID
+       WHERE user_account.EMAIL = ? AND courier.CHV = '1'
          AND user_account.CHV = '1'
        LIMIT 1`,
       [email]
@@ -75,12 +75,12 @@ async function resetPassword(accountType, email, code, passwordHash) {
     const [result] = await db.query(
       `UPDATE usuarios AS user_account
        INNER JOIN couriers AS courier
-         ON courier.EMAIL = user_account.EMAIL
+         ON courier.USER_ID = user_account.USER_ID
        INNER JOIN auth_password_resets AS reset
          ON reset.ACCOUNT_ID = courier.COURIER_ID
          AND reset.ACCOUNT_TYPE = 'courier'
        SET user_account.\`PASSWORD\` = ?, reset.USED_AT = NOW()
-       WHERE courier.EMAIL = ? AND courier.CHV = '1'
+       WHERE user_account.EMAIL = ? AND courier.CHV = '1'
          AND user_account.CHV = '1'
          AND reset.CODE_HASH = ? AND reset.EXPIRES_AT > NOW()
          AND reset.USED_AT IS NULL`,

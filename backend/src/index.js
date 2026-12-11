@@ -27,7 +27,6 @@ app.use('/admin', routes_admin);  // Admin PRIMEIRO, antes do middleware global
 app.use(routes);
 app.use(routes_delivery);
 app.use(routes_user);
-app.use(routes_courier);
 app.use(sendmail);
 app.use(pagseguro);
 app.use(pix);

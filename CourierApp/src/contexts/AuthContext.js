@@ -90,11 +90,14 @@ export function AuthProvider({ children }) {
         status,
         response: error.response?.data
       });
-      const message = status === 401
-        ? 'E-mail ou senha inválidos.'
-        : status
-          ? 'Não foi possível concluir o login. Tente novamente mais tarde.'
-          : 'Não foi possível conectar ao servidor. Verifique sua conexão.';
+      const errorCode = error.response?.data?.error;
+      const message = errorCode === 'COURIER_SCHEMA_NOT_READY'
+        ? 'O banco do servidor precisa receber as migrations do CourierApp.'
+        : status === 401
+          ? 'E-mail ou senha inválidos.'
+          : status
+            ? 'Não foi possível concluir o login. Tente novamente mais tarde.'
+            : 'Não foi possível conectar ao servidor. Verifique sua conexão.';
       Alert.alert('Erro no Login', message);
       setAuthenticated(false);
       setCourier(null);

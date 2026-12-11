@@ -614,8 +614,18 @@ router.post('/api/courier/authenticate', async (req, res) => {
       }
     });
   } catch (error) {
-    console.error('Erro na autenticação do entregador:', error.message);
-    return res.status(500).json({ error: 'COURIER_AUTHENTICATION_ERROR' });
+    const schemaError = [
+      'ER_BAD_FIELD_ERROR',
+      'ER_NO_SUCH_TABLE',
+      'ER_BAD_TABLE_ERROR'
+    ].includes(error.code);
+    console.error('Erro na autenticação do entregador:', {
+      code: error.code,
+      message: error.message
+    });
+    return res.status(500).json({
+      error: schemaError ? 'COURIER_SCHEMA_NOT_READY' : 'COURIER_AUTHENTICATION_ERROR'
+    });
   }
 });
 

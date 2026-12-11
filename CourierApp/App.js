@@ -5,12 +5,12 @@
  */
 
 import 'react-native-gesture-handler';
-import { useEffect } from 'react';
+import { useContext, useEffect } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { LogBox } from 'react-native';
-import { AuthProvider } from './src/contexts/AuthContext';
+import { AuthContext, AuthProvider } from './src/contexts/AuthContext';
 import { OrderProvider } from './src/contexts/OrderContext';
 import { TranslateProvider } from './src/contexts/TranslateContext';
 import Logger from './src/utils/logger';
@@ -43,6 +43,11 @@ api.interceptors.response.use(
   }
 );
 
+function AuthenticatedOrderProvider({ children }) {
+  const { authenticated } = useContext(AuthContext);
+  return authenticated ? <OrderProvider>{children}</OrderProvider> : children;
+}
+
 function App() {
   useEffect(() => {
     Logger.log('CourierApp iniciado');
@@ -51,14 +56,14 @@ function App() {
   return (
     <TranslateProvider>
       <AuthProvider>
-        <OrderProvider>
+        <AuthenticatedOrderProvider>
           <SafeAreaProvider>
             <NavigationContainer>
               <StatusBar style="auto" />
               <Routes />
             </NavigationContainer>
           </SafeAreaProvider>
-        </OrderProvider>
+        </AuthenticatedOrderProvider>
       </AuthProvider>
     </TranslateProvider>
   );
